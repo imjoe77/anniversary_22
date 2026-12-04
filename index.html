@@ -171,7 +171,7 @@
   }
 
   /* =========================================================
-     TOP COMPASS & MUSIC BAR
+     TOP BAR & LAYER SWITCHER
   ========================================================= */
   .top-bar {
     position: fixed;
@@ -179,12 +179,12 @@
     left: 0;
     right: 0;
     z-index: 30;
-    padding: 12px 16px;
+    padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    background: linear-gradient(180deg, rgba(7, 5, 12, 0.88) 0%, rgba(7, 5, 12, 0) 100%);
+    gap: 8px;
+    background: linear-gradient(180deg, rgba(7, 5, 12, 0.92) 0%, rgba(7, 5, 12, 0) 100%);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.6s ease;
@@ -195,44 +195,71 @@
     pointer-events: auto;
   }
 
-  .brand-pill {
-    font-family: 'Cinzel', serif;
-    font-size: 0.76rem;
-    letter-spacing: 0.16em;
-    color: var(--gold-bright);
-    white-space: nowrap;
-  }
-
-  .top-actions {
+  .layer-tabs {
     display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .pill-btn {
-    height: 32px;
+  .layer-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    height: 33px;
     padding: 0 12px;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: rgba(16, 10, 25, 0.78);
-    color: var(--gold-bright);
-    font-size: 0.72rem;
-    font-weight: 600;
+    background: rgba(16, 10, 26, 0.82);
+    color: var(--muted);
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, #fbe497 0%, #d4af37 60%, #a57917 100%);
+    color: #251502;
+    border-color: #fff0b8;
+    box-shadow: 0 0 16px rgba(212, 175, 55, 0.45);
+  }
+
+  .audio-controls {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .pill-btn {
+    height: 33px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(16, 10, 25, 0.82);
+    color: var(--gold-bright);
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     cursor: pointer;
     backdrop-filter: blur(8px);
   }
 
   .pill-btn.active-mode {
-    background: rgba(212, 175, 55, 0.24);
+    background: rgba(212, 175, 55, 0.22);
     border-color: var(--gold-bright);
   }
 
   /* =========================================================
-     INTERACTIVE CONSTELLATION / JOURNEY CANVAS
+     MAIN MULTI-LAYER WORKSPACE
   ========================================================= */
   .journey-shell {
     position: relative;
@@ -241,10 +268,10 @@
     height: 100dvh;
     display: grid;
     grid-template-rows: 1fr auto;
-    padding-top: 56px;
+    padding-top: 54px;
   }
 
-  .constellation-stage {
+  .layer-viewport {
     position: relative;
     width: 100%;
     height: 100%;
@@ -252,13 +279,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 8px 14px;
   }
 
-  .spotlight-card {
+  .panel-card {
     position: relative;
     z-index: 12;
-    width: min(92vw, 720px);
-    max-height: calc(100dvh - 156px);
+    width: min(94vw, 760px);
+    max-height: calc(100dvh - 150px);
     overflow-y: auto;
     background: rgba(16, 10, 26, 0.88);
     border: 1.5px solid rgba(212, 175, 55, 0.55);
@@ -266,14 +294,15 @@
     padding: 18px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88), 0 0 36px rgba(212, 175, 55, 0.16);
     backdrop-filter: blur(14px);
-    animation: cardPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: cardPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @keyframes cardPop {
-    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    from { opacity: 0; transform: translateY(12px) scale(0.985); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
+  /* Layer 1: Atlas Photo + Story */
   .spotlight-grid {
     display: grid;
     grid-template-columns: minmax(220px, 1.05fr) 1fr;
@@ -288,7 +317,6 @@
     }
   }
 
-  /* Natural Aspect-Preserving Photo Container */
   .photo-box {
     position: relative;
     width: 100%;
@@ -324,13 +352,8 @@
     pointer-events: none;
   }
 
-  .story-meta {
-    text-align: left;
-  }
-
-  @media (max-width: 640px) {
-    .story-meta { text-align: center; }
-  }
+  .story-meta { text-align: left; }
+  @media (max-width: 640px) { .story-meta { text-align: center; } }
 
   .chapter-tag {
     display: inline-block;
@@ -347,7 +370,7 @@
 
   .spot-title {
     font-family: 'Cinzel', serif;
-    font-size: clamp(1.25rem, 3.5vw, 1.75rem);
+    font-size: clamp(1.25rem, 3.5vw, 1.72rem);
     color: var(--gold-bright);
     line-height: 1.22;
     margin-bottom: 8px;
@@ -355,91 +378,238 @@
 
   .spot-caption {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.08rem, 2.8vw, 1.28rem);
+    font-size: clamp(1.08rem, 2.8vw, 1.26rem);
     line-height: 1.52;
     color: var(--cream);
   }
 
-  .special-box {
+  /* =========================================================
+     LAYER 2: INTERACTIVE WISH LANTERN SKY
+  ========================================================= */
+  .lantern-sky {
+    position: relative;
+    width: 100%;
+    height: min(56dvh, 430px);
+    border-radius: 18px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 85%, #2b142c 0%, #10081c 55%, #06040b 100%);
+    border: 1px solid var(--line);
+  }
+
+  .lantern-node {
+    position: absolute;
+    width: 64px;
+    cursor: pointer;
     text-align: center;
-    padding: 8px 4px;
+    animation: floatLantern var(--dur, 6s) ease-in-out infinite alternate;
+    transition: transform 0.3s ease;
+  }
+
+  .lantern-node:hover { transform: scale(1.1); }
+
+  @keyframes floatLantern {
+    0% { transform: translateY(0px) rotate(-2deg); }
+    100% { transform: translateY(-16px) rotate(2deg); }
+  }
+
+  .lantern-body {
+    width: 48px;
+    height: 60px;
+    margin: 0 auto;
+    border-radius: 14px 14px 8px 8px;
+    background: radial-gradient(circle at 50% 65%, #fff5c0 0%, #f3a833 55%, #a14312 100%);
+    box-shadow: 0 0 24px rgba(243, 168, 51, 0.65), inset 0 -6px 12px rgba(255, 255, 255, 0.5);
+    display: grid;
+    place-items: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #3a1704;
+  }
+
+  .lantern-node.lit .lantern-body {
+    box-shadow: 0 0 36px rgba(255, 232, 133, 0.95), 0 0 60px rgba(212, 175, 55, 0.55);
+  }
+
+  .lantern-tag {
+    margin-top: 4px;
+    font-size: 0.62rem;
+    color: var(--gold-bright);
+    text-shadow: 0 1px 4px #000;
+  }
+
+  .lantern-card-popup {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    background: rgba(12, 7, 20, 0.92);
+    border: 1px solid var(--gold-main);
+    border-radius: 16px;
+    padding: 12px 16px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+
+  .lantern-composer {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .lantern-composer input {
+    flex: 1;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(9, 5, 16, 0.85);
+    color: var(--cream);
+    padding: 0 14px;
+    font-size: 0.82rem;
+    outline: none;
+  }
+
+  /* =========================================================
+     LAYER 3: 22-YEAR COUPLE TRIVIA & TIME CAPSULE
+  ========================================================= */
+  .capsule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 680px) {
+    .capsule-grid { grid-template-columns: 1fr; }
+  }
+
+  .sub-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
   }
 
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin: 16px 0;
+    gap: 8px;
+    margin: 12px 0;
   }
 
   .stat-tile {
     background: rgba(212, 175, 55, 0.09);
     border: 1px solid rgba(212, 175, 55, 0.3);
-    border-radius: 14px;
-    padding: 12px 6px;
+    border-radius: 12px;
+    padding: 10px 4px;
+    text-align: center;
   }
 
   .stat-tile strong {
     display: block;
     font-family: 'Cinzel', serif;
-    font-size: clamp(1.3rem, 3.8vw, 1.85rem);
+    font-size: 1.25rem;
     color: var(--gold-bright);
   }
 
   .stat-tile span {
-    font-size: 0.64rem;
-    letter-spacing: 0.14em;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
-  .finale-layout {
-    display: grid;
-    grid-template-columns: minmax(210px, 0.95fr) 1.15fr;
-    gap: 18px;
-    align-items: center;
+  .quiz-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
   }
 
-  @media (max-width: 640px) {
-    .finale-layout {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .letter-scroll {
+  .quiz-opt {
     text-align: left;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.12rem;
-    line-height: 1.56;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(18, 11, 29, 0.9);
     color: var(--cream);
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
   }
 
-  @media (max-width: 640px) {
-    .letter-scroll { text-align: center; }
+  .quiz-opt.correct {
+    background: rgba(46, 125, 50, 0.35);
+    border-color: #81c784;
+    color: #e8f5e9;
   }
 
-  .letter-scroll p + p { margin-top: 10px; }
-
-  .sig-line {
-    margin-top: 14px;
-    font-family: 'Cinzel', serif;
-    font-size: 0.92rem;
-    color: var(--gold-bright);
+  .quiz-opt.wrong {
+    background: rgba(183, 28, 28, 0.3);
+    border-color: #e57373;
   }
 
   /* =========================================================
-     BOTTOM CONSTELLATION TIMELINE DOCK (22-YEAR PATH)
+     LAYER 4: GOLDEN SCRATCH-OFF BLESSING & VOW RENEWAL
+  ========================================================= */
+  .scratch-wrap {
+    position: relative;
+    width: 100%;
+    height: 190px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1.5px solid var(--gold-main);
+    margin: 12px 0;
+    background: radial-gradient(circle at center, #261436 0%, #11081c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    text-align: center;
+  }
+
+  .scratch-secret {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.12rem, 3vw, 1.32rem);
+    line-height: 1.5;
+    color: var(--gold-bright);
+  }
+
+  #scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .pledge-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  /* =========================================================
+     BOTTOM CONSTELLATION TIMELINE DOCK
   ========================================================= */
   .timeline-dock {
     position: relative;
     z-index: 20;
-    padding: 10px 14px 16px;
+    padding: 8px 14px 14px;
     background: linear-gradient(0deg, rgba(7, 5, 12, 0.97) 0%, rgba(7, 5, 12, 0.75) 75%, rgba(7, 5, 12, 0) 100%);
+    transition: opacity 0.3s ease;
+  }
+
+  .timeline-dock.hidden-dock {
+    display: none;
   }
 
   .dock-header {
     max-width: 780px;
-    margin: 0 auto 8px;
+    margin: 0 auto 6px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -447,26 +617,26 @@
   }
 
   .dock-label {
-    font-size: 0.68rem;
-    letter-spacing: 0.16em;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
   .dock-nav {
     display: flex;
-    gap: 8px;
+    gap: 6px;
   }
 
   .step-btn {
-    height: 30px;
-    padding: 0 12px;
+    height: 29px;
+    padding: 0 11px;
     border-radius: 999px;
     border: 1px solid var(--line);
     background: rgba(20, 12, 32, 0.85);
     color: var(--gold-bright);
     font-family: 'Cinzel', serif;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
     cursor: pointer;
   }
@@ -486,7 +656,7 @@
     justify-content: space-between;
     gap: 4px;
     overflow-x: auto;
-    padding: 8px 4px 4px;
+    padding: 6px 4px 2px;
     scrollbar-width: none;
   }
 
@@ -507,15 +677,15 @@
   .star-node {
     position: relative;
     z-index: 1;
-    min-width: 44px;
-    height: 34px;
-    padding: 0 8px;
+    min-width: 42px;
+    height: 32px;
+    padding: 0 7px;
     border-radius: 999px;
     border: 1px solid rgba(212, 175, 55, 0.35);
     background: #120b1d;
     color: var(--muted);
     font-family: 'Cinzel', serif;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
@@ -534,8 +704,8 @@
     background: linear-gradient(135deg, #fff0b8 0%, #d4af37 100%);
     color: #261603;
     border-color: #fff0b8;
-    transform: scale(1.1);
-    box-shadow: 0 0 18px rgba(212, 175, 55, 0.65);
+    transform: scale(1.08);
+    box-shadow: 0 0 16px rgba(212, 175, 55, 0.65);
   }
 
   /* Lightbox */
@@ -590,7 +760,7 @@
   <div class="prologue-inner">
     <div class="eyebrow">2004 &bull; Twenty-Two Years &bull; 2026</div>
     <h1 class="main-title">The Golden Atlas</h1>
-    <p class="subtitle">An Interactive 22-Year Journey of Richard &amp; Preeta</p>
+    <p class="subtitle">Memories, Sky Lanterns, Time Capsule &amp; Blessings for Mom &amp; Dad</p>
     <button class="seal-btn" onclick="openAtlas(event)">
       <strong>22</strong>
       <span>ENTER ATLAS</span>
@@ -598,34 +768,39 @@
   </div>
 </section>
 
-<!-- Top Bar -->
+<!-- Top Multi-Layer Bar -->
 <header class="top-bar" id="top-bar">
-  <div class="brand-pill">MOM &amp; DAD &bull; 22 YEARS</div>
-  <div class="top-actions">
-    <button class="pill-btn" id="auto-btn" onclick="toggleAutoJourney()">&#9654; Auto Tour</button>
-    <button class="pill-btn active-mode" id="music-btn" onclick="toggleMusic()">🎵 Score On</button>
+  <nav class="layer-tabs">
+    <button class="tab-btn active" id="tab-atlas" onclick="switchLayer('atlas')">✦ Star Atlas</button>
+    <button class="tab-btn" id="tab-lanterns" onclick="switchLayer('lanterns')">🏮 Wish Lanterns</button>
+    <button class="tab-btn" id="tab-capsule" onclick="switchLayer('capsule')">⏳ Time Capsule &amp; Quiz</button>
+    <button class="tab-btn" id="tab-vows" onclick="switchLayer('vows')">✨ Scratch Blessing</button>
+  </nav>
+  <div class="audio-controls">
+    <button class="pill-btn active-mode" id="music-btn" onclick="toggleMusic()">🎵 Score</button>
     <button class="pill-btn" id="sound-btn" onclick="toggleSound()">🔊</button>
   </div>
 </header>
 
-<!-- Main Interactive Stage -->
-<main class="journey-shell" id="journey-shell">
-  <section class="constellation-stage" id="constellation-stage"></section>
+<!-- Main Interactive Workspace -->
+<main class="journey-shell">
+  <section class="layer-viewport" id="layer-viewport"></section>
 
-  <!-- Bottom Interactive Star Path -->
+  <!-- Bottom Interactive Star Path (Shown on Star Atlas Layer) -->
   <footer class="timeline-dock" id="timeline-dock">
     <div class="dock-header">
-      <span class="dock-label" id="dock-status">Tap any star on the 22-year path to jump or explore</span>
+      <span class="dock-label" id="dock-status">Explored 1 of 11 stars</span>
       <div class="dock-nav">
-        <button class="step-btn" id="btn-prev" onclick="stepNode(-1)">&#8592; Prev</button>
-        <button class="step-btn primary" id="btn-next" onclick="stepNode(1)">Next Star &#8594;</button>
+        <button class="step-btn" id="btn-auto" onclick="toggleAutoJourney()">&#9654; Auto</button>
+        <button class="step-btn" id="btn-prev" onclick="stepNode(-1)">&#8592;</button>
+        <button class="step-btn primary" id="btn-next" onclick="stepNode(1)">Next &#8594;</button>
       </div>
     </div>
     <div class="star-track" id="star-track"></div>
   </footer>
 </main>
 
-<!-- Fullscreen Natural-Aspect Lightbox -->
+<!-- Fullscreen Lightbox -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
   <button class="lb-close" onclick="closeLightbox()">&times;</button>
   <img id="lb-img" src="" alt="Full Memory" />
@@ -633,98 +808,58 @@
 
 <script>
   /* =========================================================
-     CONSTELLATION NODES (12 INTERACTIVE MILESTONES)
+     DATA: 11 ATLAS NODES, LANTERNS & TRIVIA QUIZ
   ========================================================= */
   const NODES = [
+    { star: 'Y1', badge: 'Milestone 01 • The Vows', img: '1000250682.jpg', title: 'Two Hands, One Promise', text: 'Dressed in a classic grey suit and a white bridal veil, you slipped rings onto each other’s fingers and began a lifetime of grace.' },
+    { star: 'Y2', badge: 'Milestone 02 • Wedding Reception', img: '1000250684.jpg', title: 'Richard Weds Preeta', text: 'Crowned with red-and-white garlands beneath your wedding banner—surrounded by blessings, family, and quiet certainty.' },
+    { star: 'Y4', badge: 'Milestone 03 • Early Days', img: '1000250663.jpg', title: 'Rooftop Breeze & Young Dreams', text: 'Red sari catching the evening wind on the terrace—young, hopeful, and building a home brick by brick with patience and devotion.' },
+    { star: 'Y6', badge: 'Milestone 04 • Retro Keepsake', img: '1000250668.jpg', title: 'Shoulder to Shoulder', text: 'A classic printed portrait capturing what has never changed: your calm strength whenever you stand side by side.' },
+    { star: 'Y10', badge: 'Milestone 05 • Proud Parents', img: '1000250665.jpg', title: 'Our Pillars of Pride', text: 'Standing together in royal maroon silk and a tailored waistcoat—always showing up with warmth and unwavering support.' },
+    { star: 'Y13', badge: 'Milestone 06 • Faith & Grace', img: '1000250670.jpg', title: 'Rooted in Faith', text: 'At the hilltop grotto beneath open skies—a quiet reminder that faith and prayer have anchored your marriage for 22 years.' },
+    { star: 'Y15', badge: 'Milestone 07 • Mangrove Escape', img: '1000250671.jpg', title: 'Drifting Through the Mangroves', text: 'Orange life jackets, sunglasses, and a bright yellow boat—exploring the waters together like best friends.' },
+    { star: 'Y17', badge: 'Milestone 08 • Ocean Breeze', img: '1000250675.jpg', title: 'Laughter Above the Waves', text: 'Waves crashing over the coastal rocks right behind you while you sit together in effortless joy.' },
+    { star: 'Y19', badge: 'Milestone 09 • Scenic Overlook', img: '1000250676.jpg', title: 'Looking Forward Together', text: 'Arm-in-arm gazing across roaring waterfalls and canyon cliffs—twenty-two years behind you, and wide horizons ahead.' },
+    { star: 'Y21', badge: 'Milestone 10 • Festive Joy', img: '1000250679.jpg', title: 'Life in Full Color', text: 'Bright orange turban, mirror-work vest, and gold-embroidered dupatta—bringing warmth and color everywhere you go.' },
+    { star: '♥', badge: 'Milestone 11 • Forever & Always', img: '1000250666.jpg', title: 'Two Hands, One Heart', text: 'Twenty-two years of patience, faith, sacrifice, and laughter have built the home that shapes everything I am today. Happy 22nd Anniversary, Mom & Dad!' }
+  ];
+
+  const LANTERNS = [
+    { id: 0, label: 'Patience', x: 14, y: 20, dur: '5.5s', wish: '“Thank you for twenty-two years of quiet patience, understanding, and always putting family first.”' },
+    { id: 1, label: 'Faith', x: 46, y: 12, dur: '6.4s', wish: '“Your shared faith has been the steady compass guiding our home through every season.”' },
+    { id: 2, label: 'Laughter', x: 76, y: 24, dur: '5.8s', wish: '“From mangrove boat rides to ocean waves—never stop laughing like best friends.”' },
+    { id: 3, label: 'Strength', x: 26, y: 46, dur: '6.9s', wish: '“Everything I am building today stands on the sacrifices and strength you both showed every single day.”' },
+    { id: 4, label: 'Forever', x: 64, y: 44, dur: '6.1s', wish: '“Here is to 22 golden years behind you, and 50 more sunsets hand in hand.”' }
+  ];
+
+  const QUIZ_QUESTIONS = [
     {
-      star: 'Y1',
-      badge: 'Milestone 01 • The Vows',
-      img: '1000250682.jpg',
-      title: 'Two Hands, One Promise',
-      text: 'Dressed in a classic grey suit and a white bridal veil, you slipped rings onto each other’s fingers and began a lifetime of grace.'
+      q: 'What hung right behind Mom & Dad on their wedding reception stage?',
+      opts: ['A floral arch only', 'The “Richard Weds Preeta” banner', 'A golden chandelier'],
+      ans: 1,
+      note: 'Yes! Crowned with red-and-white garlands beneath the Richard Weds Preeta banner.'
     },
     {
-      star: 'Y2',
-      badge: 'Milestone 02 • Wedding Reception',
-      img: '1000250684.jpg',
-      title: 'Richard Weds Preeta',
-      text: 'Crowned with red-and-white garlands beneath your wedding banner—surrounded by blessings, family, and quiet certainty.'
+      q: 'What color boat did Mom & Dad ride through the mangroves?',
+      opts: ['Bright Yellow Boat', 'Royal Blue Kayak', 'White Sailboat'],
+      ans: 0,
+      note: 'Spot on! Matching orange life jackets in a bright yellow boat.'
     },
     {
-      star: 'Y4',
-      badge: 'Milestone 03 • Early Days',
-      img: '1000250663.jpg',
-      title: 'Rooftop Breeze & Young Dreams',
-      text: 'Red sari catching the evening wind on the terrace—young, hopeful, and building a home brick by brick with patience and devotion.'
-    },
-    {
-      star: 'Y6',
-      badge: 'Milestone 04 • Retro Keepsake',
-      img: '1000250668.jpg',
-      title: 'Shoulder to Shoulder',
-      text: 'A classic printed portrait capturing what has never changed: your calm strength whenever you stand side by side.'
-    },
-    {
-      star: '22Y',
-      type: 'stats',
-      badge: 'Milestone 05 • The Measure of Love',
-      img: '1000250665.jpg',
-      title: '22 Years of Choosing Each Other',
-      text: 'Twenty-two years, two hundred sixty-four months, and more than eight thousand days of partnership, faith, and home.'
-    },
-    {
-      star: 'Y10',
-      badge: 'Milestone 06 • Proud Parents',
-      img: '1000250665.jpg',
-      title: 'Our Pillars of Pride',
-      text: 'Standing together in royal maroon silk and a tailored waistcoat—always showing up with warmth and unwavering support.'
-    },
-    {
-      star: 'Y13',
-      badge: 'Milestone 07 • Faith & Grace',
-      img: '1000250670.jpg',
-      title: 'Rooted in Faith',
-      text: 'At the hilltop grotto beneath open skies—a quiet reminder that faith and prayer have anchored your marriage for 22 years.'
-    },
-    {
-      star: 'Y15',
-      badge: 'Milestone 08 • Mangrove Escape',
-      img: '1000250671.jpg',
-      title: 'Drifting Through the Mangroves',
-      text: 'Orange life jackets, sunglasses, and a bright yellow boat—exploring the waters together like best friends.'
-    },
-    {
-      star: 'Y17',
-      badge: 'Milestone 09 • Ocean Breeze',
-      img: '1000250675.jpg',
-      title: 'Laughter Above the Waves',
-      text: 'Waves crashing over the coastal rocks right behind you while you sit together in effortless joy.'
-    },
-    {
-      star: 'Y19',
-      badge: 'Milestone 10 • Scenic Overlook',
-      img: '1000250676.jpg',
-      title: 'Looking Forward Together',
-      text: 'Arm-in-arm gazing across roaring waterfalls and canyon cliffs—twenty-two years behind you, and wide horizons ahead.'
-    },
-    {
-      star: 'Y21',
-      badge: 'Milestone 11 • Festive Joy',
-      img: '1000250679.jpg',
-      title: 'Life in Full Color',
-      text: 'Bright orange turban, mirror-work vest, and gold-embroidered dupatta—bringing warmth and color everywhere you go.'
-    },
-    {
-      star: '♥',
-      type: 'finale',
-      badge: 'Milestone 12 • Forever & Always',
-      img: '1000250666.jpg',
-      title: 'Happy 22nd Anniversary, Mom & Dad!'
+      q: 'How many days of marriage do 22 years represent?',
+      opts: ['3,650 days', '5,400 days', '8,035+ days'],
+      ans: 2,
+      note: 'Over 8,035 days of choosing each other every single morning!'
     }
   ];
 
+  let currentLayer = 'atlas';
   let activeIndex = 0;
   let visitedSet = new Set([0]);
+  let selectedLantern = 0;
+  let quizIdx = 0;
+  let quizAnswered = null;
+  let vowSealed = false;
   let soundOn = true;
   let audioCtx = null;
   let autoTimer = null;
@@ -756,28 +891,24 @@
   ];
 
   function ensureAudio() {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
   }
 
   function playBell(freq, duration = 1.0, vol = 0.036) {
     if (!audioCtx || !soundOn) return;
     const now = audioCtx.currentTime;
-    const osc1 = audioCtx.createOscillator();
-    const g1 = audioCtx.createGain();
-    osc1.type = 'sine';
-    osc1.frequency.setValueAtTime(freq, now);
-    g1.gain.setValueAtTime(0.0001, now);
-    g1.gain.linearRampToValueAtTime(vol, now + 0.025);
-    g1.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    osc1.connect(g1);
-    g1.connect(audioCtx.destination);
-    osc1.start(now);
-    osc1.stop(now + duration + 0.04);
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(vol, now + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.04);
   }
 
   function playPad(freqs, duration = 3.6) {
@@ -815,7 +946,7 @@
     ensureAudio();
     musicPlaying = true;
     const b = document.getElementById('music-btn');
-    if (b) { b.textContent = '🎵 Score On'; b.classList.add('active-mode'); }
+    if (b) { b.textContent = '🎵 Score'; b.classList.add('active-mode'); }
     tickScore();
   }
 
@@ -823,12 +954,10 @@
     musicPlaying = false;
     if (musicLoop) { clearTimeout(musicLoop); musicLoop = null; }
     const b = document.getElementById('music-btn');
-    if (b) { b.textContent = '🎵 Score Off'; b.classList.remove('active-mode'); }
+    if (b) { b.textContent = '🎵 Off'; b.classList.remove('active-mode'); }
   }
 
-  function toggleMusic() {
-    musicPlaying ? stopMusic() : startMusic();
-  }
+  function toggleMusic() { musicPlaying ? stopMusic() : startMusic(); }
 
   function chime(notes = [523.25, 659.25, 783.99], dur = 0.7) {
     if (!soundOn) return;
@@ -945,14 +1074,13 @@
   renderFx();
 
   /* =========================================================
-     BUILD CONSTELLATION STAR DOCK & SPOTLIGHT VIEWPORT
+     STAR DOCK SETUP & LAYER SWITCHER
   ========================================================= */
   const trackEl = document.getElementById('star-track');
   NODES.forEach((n, idx) => {
     const btn = document.createElement('button');
     btn.className = 'star-node';
     btn.textContent = n.star;
-    btn.title = n.title;
     btn.onclick = () => selectNode(idx, true);
     trackEl.appendChild(btn);
   });
@@ -964,9 +1092,31 @@
     chime([392, 493.88, 587.33, 783.99], 1.1);
     document.getElementById('prologue').classList.add('hidden');
     document.getElementById('top-bar').classList.add('active');
-    selectNode(0, false);
+    switchLayer('atlas');
   }
 
+  function switchLayer(layer) {
+    currentLayer = layer;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(`tab-${layer}`).classList.add('active');
+
+    const dock = document.getElementById('timeline-dock');
+    dock.classList.toggle('hidden-dock', layer !== 'atlas');
+
+    if (layer === 'atlas') {
+      selectNode(activeIndex, false);
+    } else if (layer === 'lanterns') {
+      renderLanternLayer();
+    } else if (layer === 'capsule') {
+      renderCapsuleLayer();
+    } else if (layer === 'vows') {
+      renderVowsLayer();
+    }
+  }
+
+  /* =========================================================
+     LAYER 1: STAR ATLAS (NATURAL ASPECT PHOTOS + TIMELINE)
+  ========================================================= */
   function selectNode(idx, playSound = true) {
     activeIndex = Math.max(0, Math.min(NODES.length - 1, idx));
     visitedSet.add(activeIndex);
@@ -974,7 +1124,7 @@
 
     document.getElementById('ambient-bg').style.backgroundImage = `url('${node.img}')`;
     document.getElementById('dock-status').textContent =
-      `Explored ${visitedSet.size} of ${NODES.length} stars • ${node.badge}`;
+      `Explored ${visitedSet.size}/${NODES.length} • ${node.badge}`;
 
     document.querySelectorAll('.star-node').forEach((el, i) => {
       el.classList.toggle('active', i === activeIndex);
@@ -990,115 +1140,246 @@
       nextBtn.textContent = 'Fireworks ✨';
       nextBtn.onclick = () => launchFireworks();
     } else {
-      nextBtn.textContent = 'Next Star →';
+      nextBtn.textContent = 'Next →';
       nextBtn.onclick = () => stepNode(1);
     }
 
     if (playSound) chime([523.25, 659.25], 0.5);
 
-    const stage = document.getElementById('constellation-stage');
-    if (node.type === 'stats') {
-      stage.innerHTML = `
-        <div class="spotlight-card">
-          <div class="special-box">
+    document.getElementById('layer-viewport').innerHTML = `
+      <div class="panel-card">
+        <div class="spotlight-grid">
+          <div class="photo-box" onclick="openLightbox('${node.img}')">
+            <img src="${node.img}" alt="${node.title}" />
+            <span class="photo-hint">Tap to Expand</span>
+          </div>
+          <div class="story-meta">
             <span class="chapter-tag">${node.badge}</span>
             <h2 class="spot-title">${node.title}</h2>
-            <div class="stats-grid">
-              <div class="stat-tile"><strong id="s-y">0</strong><span>Years</span></div>
-              <div class="stat-tile"><strong id="s-m">0</strong><span>Months</span></div>
-              <div class="stat-tile"><strong id="s-d">0</strong><span>Days</span></div>
-            </div>
-            <p class="spot-caption" style="margin: 0 auto;">${node.text}</p>
+            <p class="spot-caption">${node.text}</p>
           </div>
         </div>
-      `;
-      animateStats();
-    } else if (node.type === 'finale') {
-      stage.innerHTML = `
-        <div class="spotlight-card">
-          <div class="finale-layout">
-            <div class="photo-box" onclick="openLightbox('${node.img}')">
-              <img src="${node.img}" alt="Mom and Dad beach heart" />
-              <span class="photo-hint">Tap to Expand</span>
-            </div>
-            <div class="letter-scroll">
-              <span class="chapter-tag">${node.badge}</span>
-              <h2 class="spot-title">${node.title}</h2>
-              <p>Dearest Mom &amp; Dad,</p>
-              <p>From the day you stood beneath the <em>Richard Weds Preeta</em> banner to every family milestone, coastal wave, and quiet blessing in between—thank you for showing me what true love and partnership look like.</p>
-              <p>Twenty-two years of patience, faith, sacrifice, and laughter have built the home that shapes everything I am today. Here’s to 22 incredible years—and to many more sunsets hand in hand.</p>
-              <div class="sig-line">With endless love, Your Son &#10084;</div>
-            </div>
-          </div>
-        </div>
-      `;
-      setTimeout(launchFireworks, 300);
-    } else {
-      stage.innerHTML = `
-        <div class="spotlight-card">
-          <div class="spotlight-grid">
-            <div class="photo-box" onclick="openLightbox('${node.img}')">
-              <img src="${node.img}" alt="${node.title}" />
-              <span class="photo-hint">Tap to Expand</span>
-            </div>
-            <div class="story-meta">
-              <span class="chapter-tag">${node.badge}</span>
-              <h2 class="spot-title">${node.title}</h2>
-              <p class="spot-caption">${node.text}</p>
-            </div>
-          </div>
-        </div>
-      `;
-    }
+      </div>
+    `;
   }
 
-  function stepNode(delta) {
-    selectNode(activeIndex + delta, true);
-  }
-
-  function animateStats() {
-    const items = [
-      { id: 's-y', val: 22, end: '' },
-      { id: 's-m', val: 264, end: '' },
-      { id: 's-d', val: 8035, end: '+' }
-    ];
-    const t0 = performance.now();
-    const dur = 1200;
-    function frame(now) {
-      const p = Math.min((now - t0) / dur, 1);
-      const ease = 1 - Math.pow(1 - p, 3);
-      items.forEach(it => {
-        const el = document.getElementById(it.id);
-        if (!el) return;
-        el.textContent = Math.floor(ease * it.val).toLocaleString() + (p === 1 ? it.end : '');
-      });
-      if (p < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
+  function stepNode(delta) { selectNode(activeIndex + delta, true); }
 
   function toggleAutoJourney() {
-    const btn = document.getElementById('auto-btn');
+    const btn = document.getElementById('btn-auto');
     if (autoTimer) {
       clearInterval(autoTimer);
       autoTimer = null;
-      btn.textContent = '▶ Auto Tour';
-      btn.classList.remove('active-mode');
+      btn.textContent = '▶ Auto';
     } else {
-      btn.textContent = '❚❚ Tour On';
-      btn.classList.add('active-mode');
+      btn.textContent = '❚❚ Stop';
       autoTimer = setInterval(() => {
         if (activeIndex >= NODES.length - 1) {
           clearInterval(autoTimer);
           autoTimer = null;
-          btn.textContent = '▶ Auto Tour';
-          btn.classList.remove('active-mode');
+          btn.textContent = '▶ Auto';
           launchFireworks();
           return;
         }
         selectNode(activeIndex + 1, true);
       }, 3600);
     }
+  }
+
+  /* =========================================================
+     LAYER 2: INTERACTIVE SKY LANTERNS (RELEASE YOUR OWN WISH)
+  ========================================================= */
+  function renderLanternLayer() {
+    const activeL = LANTERNS[selectedLantern] || LANTERNS[0];
+    const lanternsHtml = LANTERNS.map((l, i) => `
+      <div class="lantern-node ${i === selectedLantern ? 'lit' : ''}"
+           style="left:${l.x}%; top:${l.y}%; --dur:${l.dur};"
+           onclick="pickLantern(event, ${i})">
+        <div class="lantern-body">✦</div>
+        <div class="lantern-tag">${l.label}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('layer-viewport').innerHTML = `
+      <div class="panel-card">
+        <div style="text-align:center; margin-bottom:10px;">
+          <span class="chapter-tag">Interactive Sky Lanterns</span>
+          <h2 class="spot-title">22 Wishes Floating Into the Night</h2>
+        </div>
+        <div class="lantern-sky">
+          ${lanternsHtml}
+          <div class="lantern-card-popup">
+            <div style="font-family:'Cinzel',serif; font-size:0.75rem; color:var(--gold-bright); margin-bottom:4px;">
+              LANTERN OF ${activeL.label.toUpperCase()}
+            </div>
+            <p class="spot-caption" style="font-size:1.05rem;">${activeL.wish}</p>
+          </div>
+        </div>
+        <form class="lantern-composer" onsubmit="releaseCustomLantern(event)">
+          <input id="wish-input" type="text" maxlength="110" placeholder="Write a new wish for Mom & Dad and release a lantern..." required />
+          <button type="submit" class="step-btn primary" style="height:38px; padding:0 16px;">Release 🏮</button>
+        </form>
+      </div>
+    `;
+  }
+
+  function pickLantern(e, idx) {
+    selectedLantern = idx;
+    burst(e.clientX, e.clientY, 22, 4);
+    chime([587.33, 739.99, 880], 0.6);
+    renderLanternLayer();
+  }
+
+  function releaseCustomLantern(e) {
+    e.preventDefault();
+    const inp = document.getElementById('wish-input');
+    const txt = inp.value.trim();
+    if (!txt) return;
+    LANTERNS.push({
+      id: LANTERNS.length,
+      label: 'New Wish',
+      x: 15 + Math.floor(Math.random() * 68),
+      y: 14 + Math.floor(Math.random() * 34),
+      dur: '5.6s',
+      wish: `“${txt}”`
+    });
+    selectedLantern = LANTERNS.length - 1;
+    burst(window.innerWidth / 2, window.innerHeight * 0.45, 34, 5.5);
+    chime([523.25, 659.25, 783.99, 1046.5], 0.9);
+    renderLanternLayer();
+  }
+
+  /* =========================================================
+     LAYER 3: 22-YEAR TIME CAPSULE & COUPLE TRIVIA QUIZ
+  ========================================================= */
+  function renderCapsuleLayer() {
+    const q = QUIZ_QUESTIONS[quizIdx];
+    const optsHtml = q.opts.map((opt, idx) => {
+      let cls = 'quiz-opt';
+      if (quizAnswered !== null) {
+        if (idx === q.ans) cls += ' correct';
+        else if (idx === quizAnswered) cls += ' wrong';
+      }
+      return `<button class="${cls}" onclick="answerQuiz(event, ${idx})">${opt}</button>`;
+    }).join('');
+
+    document.getElementById('layer-viewport').innerHTML = `
+      <div class="panel-card">
+        <div style="text-align:center; margin-bottom:12px;">
+          <span class="chapter-tag">22-Year Time Capsule &amp; Memory Trivia</span>
+          <h2 class="spot-title">By the Numbers &amp; Shared Memories</h2>
+        </div>
+        <div class="capsule-grid">
+          <div class="sub-box">
+            <h3 style="font-family:'Cinzel',serif; font-size:0.95rem; color:var(--gold-bright);">22 Years of Love</h3>
+            <div class="stats-grid">
+              <div class="stat-tile"><strong>22</strong><span>Years</span></div>
+              <div class="stat-tile"><strong>264</strong><span>Months</span></div>
+              <div class="stat-tile"><strong>8,035+</strong><span>Days</span></div>
+            </div>
+            <p class="spot-caption" style="font-size:1rem;">
+              Over 192,800 hours of building a home, praying together, raising family, and turning ordinary days into lifelong memories.
+            </p>
+          </div>
+          <div class="sub-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="font-family:'Cinzel',serif; font-size:0.95rem; color:var(--gold-bright);">Memory Quiz (${quizIdx + 1}/${QUIZ_QUESTIONS.length})</h3>
+              <button class="step-btn" onclick="nextQuiz()">Next Q &#8594;</button>
+            </div>
+            <p style="font-size:0.86rem; margin-top:8px; color:var(--cream);">${q.q}</p>
+            <div class="quiz-opts">${optsHtml}</div>
+            ${quizAnswered !== null ? `<p style="font-size:0.8rem; color:var(--gold-bright); margin-top:8px;">${q.note}</p>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function answerQuiz(e, idx) {
+    quizAnswered = idx;
+    if (idx === QUIZ_QUESTIONS[quizIdx].ans) {
+      burst(e.clientX, e.clientY, 28, 4.8);
+      chime([523.25, 659.25, 783.99], 0.7);
+    } else {
+      chime([330, 293.66], 0.4);
+    }
+    renderCapsuleLayer();
+  }
+
+  function nextQuiz() {
+    quizIdx = (quizIdx + 1) % QUIZ_QUESTIONS.length;
+    quizAnswered = null;
+    renderCapsuleLayer();
+  }
+
+  /* =========================================================
+     LAYER 4: SCRATCH-OFF GOLDEN BLESSING & VOW RENEWAL
+  ========================================================= */
+  function renderVowsLayer() {
+    document.getElementById('layer-viewport').innerHTML = `
+      <div class="panel-card" style="text-align:center;">
+        <span class="chapter-tag">Interactive Keepsake &amp; Vow Renewal</span>
+        <h2 class="spot-title">Scratch the Gold Foil to Reveal Your Blessing</h2>
+        <p style="font-size:0.82rem; color:var(--muted);">Rub across the golden card below with your finger or mouse</p>
+        <div class="scratch-wrap" id="scratch-wrap">
+          <div class="scratch-secret">
+            “Dearest Mom &amp; Dad—twenty-two years ago you joined hands in faith and love. Thank you for being our anchor, our warmth, and our greatest blessing. Happy 22nd Anniversary!”
+            <div style="font-family:'Cinzel',serif; font-size:0.85rem; margin-top:8px; color:#fff;">With Love, Your Son &#10084;</div>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+        <div class="pledge-box">
+          <button class="step-btn primary" style="height:40px; padding:0 20px; font-size:0.78rem;" onclick="sealVow(event)">
+            ${vowSealed ? '💍 Year 23 Sealed With Love!' : '💍 Tap Together to Seal Year 23'}
+          </button>
+          <button class="step-btn" style="height:40px;" onclick="renderVowsLayer()">Reset Foil</button>
+        </div>
+      </div>
+    `;
+    initScratchCard();
+  }
+
+  function initScratchCard() {
+    const c = document.getElementById('scratch-canvas');
+    const wrap = document.getElementById('scratch-wrap');
+    if (!c || !wrap) return;
+    c.width = wrap.clientWidth;
+    c.height = wrap.clientHeight;
+    const sctx = c.getContext('2d');
+
+    const grad = sctx.createLinearGradient(0, 0, c.width, c.height);
+    grad.addColorStop(0, '#fae08c');
+    grad.addColorStop(0.5, '#d4af37');
+    grad.addColorStop(1, '#8c6514');
+    sctx.fillStyle = grad;
+    sctx.fillRect(0, 0, c.width, c.height);
+
+    sctx.fillStyle = '#301b03';
+    sctx.font = '700 15px Cinzel, serif';
+    sctx.textAlign = 'center';
+    sctx.fillText('✦ RUB GOLD FOIL TO UNVEIL 22ND YEAR MESSAGE ✦', c.width / 2, c.height / 2 + 5);
+
+    let scratching = false;
+    function scratchAt(clientX, clientY) {
+      const r = c.getBoundingClientRect();
+      const x = clientX - r.left;
+      const y = clientY - r.top;
+      sctx.globalCompositeOperation = 'destination-out';
+      sctx.beginPath();
+      sctx.arc(x, y, 26, 0, Math.PI * 2);
+      sctx.fill();
+    }
+
+    c.addEventListener('pointerdown', (e) => { scratching = true; scratchAt(e.clientX, e.clientY); });
+    c.addEventListener('pointermove', (e) => { if (scratching) scratchAt(e.clientX, e.clientY); });
+    window.addEventListener('pointerup', () => { scratching = false; });
+  }
+
+  function sealVow(e) {
+    vowSealed = true;
+    burst(e.clientX, e.clientY, 45, 6.2);
+    launchFireworks();
+    renderVowsLayer();
   }
 
   function openLightbox(src) {
