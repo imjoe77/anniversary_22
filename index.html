@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>22 Years of Love — Happy 22nd Anniversary Mom &amp; Dad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #09060d;
+    --bg-velvet: #150b1d;
+    --bg-card: rgba(25, 16, 34, 0.86);
+    --gold-light: #fbe59b;
+    --gold-main: #d4af37;
+    --gold-dark: #9c761b;
+    --crimson: #4a0e1c;
+    --crimson-rich: #6d1429;
+    --text-cream: #f8f2e4;
+    --text-muted: #cbbba0;
+    --border-gold: rgba(212, 175, 55, 0.36);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100dvh;
+    background: radial-gradient(circle at 50% 20%, #1d1029 0%, #0b0711 65%, #060409 100%);
+    color: var(--text-cream);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-cinzel {
+    font-family: 'Cinzel', serif;
+  }
+
+  .font-serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* Ambient Canvas */
+  #fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  /* Top Floating Navigation Bar */
+  .top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: linear-gradient(180deg, rgba(9, 6, 13, 0.92) 0%, rgba(9, 6, 13, 0) 100%);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+
+  .top-bar.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .brand-pill {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+  }
+
+  .badge-22 {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.16);
+    border: 1px solid var(--gold-main);
+    color: var(--gold-light);
+    letter-spacing: 0.12em;
+  }
+
+  .brand-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.24em;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .p-dot {
+    width: 18px;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.16);
+    transition: all 0.4s ease;
+  }
+
+  .p-dot.active {
+    width: 28px;
+    background: linear-gradient(90deg, var(--gold-main), var(--gold-light));
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+  }
+
+  .sound-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border-gold);
+    background: rgba(25, 16, 34, 0.8);
+    color: var(--gold-light);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .sound-btn:hover {
+    transform: scale(1.06);
+    background: rgba(212, 175, 55, 0.2);
+  }
+
+  /* =========================================================
+     ACT 0: THEATRICAL VELVET CURTAINS & 3D WAX SEAL
+  ========================================================= */
+  #curtain-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: visibility 1.4s ease;
+  }
+
+  #curtain-stage.opened {
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .curtain-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 51%;
+    background: repeating-linear-gradient(
+      90deg,
+      #2b0610 0px,
+      #4c0d1e 18px,
+      #24040c 36px,
+      #591024 54px
+    );
+    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.85);
+    transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  .curtain-left {
+    left: 0;
+    border-right: 2px solid rgba(212, 175, 55, 0.45);
+  }
+
+  .curtain-right {
+    right: 0;
+    border-left: 2px solid rgba(212, 175, 55, 0.45);
+  }
+
+  #curtain-stage.opened .curtain-left {
+    transform: translateX(-102%);
+  }
+
+  #curtain-stage.opened .curtain-right {
+    transform: translateX(102%);
+  }
+
+  .seal-container {
+    position: relative;
+    z-index: 65;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  #curtain-stage.opened .seal-container {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+
+  .cover-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+
+  .cover-title {
+    font-size: clamp(1.9rem, 5vw, 3.2rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff5d6 0%, #e5be53 50%, #b58921 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+    margin-bottom: 6px;
+  }
+
+  .cover-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    color: var(--text-cream);
+    margin-bottom: 28px;
+  }
+
+  .wax-seal {
+    width: 138px;
+    height: 138px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #f7d97e 0%, #c99b2c 55%, #7c560d 100%);
+    box-shadow:
+      0 14px 35px rgba(0, 0, 0, 0.8),
+      0 0 0 6px rgba(212, 175, 55, 0.22),
+      inset 0 3px 10px rgba(255, 255, 255, 0.65),
+      inset 0 -6px 14px rgba(66, 42, 4, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 2px dashed rgba(74, 46, 5, 0.55);
+    animation: pulseSeal 2.6s infinite ease-in-out;
+    transition: transform 0.25s ease;
+  }
+
+  .wax-seal:hover {
+    transform: scale(1.07);
+  }
+
+  .wax-seal:active {
+    transform: scale(0.95);
+  }
+
+  @keyframes pulseSeal {
+    0%, 100% { box-shadow: 0 14px 35px rgba(0,0,0,0.8), 0 0 0 6px rgba(212,175,55,0.22), 0 0 25px rgba(212,175,55,0.35); }
+    50% { box-shadow: 0 14px 35px rgba(0,0,0,0.8), 0 0 0 14px rgba(212,175,55,0.08), 0 0 42px rgba(212,175,55,0.65); }
+  }
+
+  .seal-num {
+    font-family: 'Cinzel', serif;
+    font-size: 2.15rem;
+    font-weight: 800;
+    color: #362004;
+    line-height: 1;
+  }
+
+  .seal-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #3e2505;
+    margin-top: 4px;
+  }
+
+  .tap-hint {
+    margin-top: 20px;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0.9;
+  }
+
+  /* =========================================================
+     MAIN STAGE SECTIONS
+  ========================================================= */
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 84px 18px 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 96px;
+  }
+
+  .act-section {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity 0.85s ease, transform 0.85s ease;
+    display: none;
+  }
+
+  .act-section.unlocked {
+    display: block;
+  }
+
+  .act-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-head {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 38px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-main);
+    border: 1px solid var(--border-gold);
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.08);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(1.65rem, 4.2vw, 2.55rem);
+    color: var(--gold-light);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.32rem);
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* Odometer Counter Strip */
+  .odometer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 720px;
+    margin: 0 auto 38px;
+  }
+
+  .odo-box {
+    background: linear-gradient(145deg, rgba(35, 21, 48, 0.9), rgba(16, 10, 23, 0.95));
+    border: 1px solid var(--border-gold);
+    border-radius: 18px;
+    padding: 18px 10px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  .odo-val {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.5rem, 4vw, 2.35rem);
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .odo-lbl {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* 3D Flip Cards (Act I) */
+  .flip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+  }
+
+  .flip-card {
+    height: 240px;
+    perspective: 1100px;
+    cursor: pointer;
+  }
+
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  .flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  .flip-front {
+    background: radial-gradient(circle at top, #2a173b 0%, #140c1d 100%);
+  }
+
+  .flip-front-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-main);
+    display: grid;
+    place-items: center;
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+    background: rgba(212, 175, 55, 0.1);
+  }
+
+  .flip-front h3 {
+    font-size: 1.05rem;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+
+  .flip-front span {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .flip-back {
+    background: linear-gradient(155deg, #3a0d1d 0%, #1c0b1e 100%);
+    transform: rotateY(180deg);
+  }
+
+  .flip-back h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+
+  .flip-back p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    line-height: 1.48;
+    color: var(--text-cream);
+  }
+
+  /* CTA Next Button */
+  .cta-wrap {
+    text-align: center;
+    margin-top: 38px;
+  }
+
+  .gold-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 30px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #f9df8b 0%, #d4af37 55%, #aa7e19 100%);
+    color: #261603;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(212, 175, 55, 0.32);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .gold-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(212, 175, 55, 0.48);
+  }
+
+  .gold-btn:active {
+    transform: scale(0.97);
+  }
+
+  .ghost-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--border-gold);
+    background: rgba(25, 16, 34, 0.8);
+    color: var(--gold-light);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .ghost-btn:hover {
+    background: rgba(212, 175, 55, 0.16);
+  }
+
+  /* =========================================================
+     ACT II: RIBBON-UNWRAPPING PHOTO GALLERY (REAL JPEGs)
+  ========================================================= */
+  .gallery-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(25, 16, 34, 0.72);
+    border: 1px solid var(--border-gold);
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin-bottom: 26px;
+  }
+
+  .counter-pill {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    background: rgba(212, 175, 55, 0.12);
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+  }
+
+  .gallery-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 24px;
+  }
+
+  .memory-card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+  }
+
+  .memory-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.18);
+  }
+
+  .photo-stage {
+    position: relative;
+    width: 100%;
+    height: 310px;
+    background: #120a1a;
+    overflow: hidden;
+  }
+
+  .photo-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+    transition: transform 0.65s ease, filter 0.65s ease;
+  }
+
+  .memory-card.unwrapped:hover .photo-stage img {
+    transform: scale(1.04);
+  }
+
+  /* Golden Gift Ribbon Overlay */
+  .ribbon-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: radial-gradient(circle at center, rgba(28, 14, 41, 0.92) 0%, rgba(12, 7, 18, 0.98) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
+  }
+
+  .ribbon-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 24px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #9d7318, #fce598, #b68920);
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+  }
+
+  .ribbon-overlay::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 24px;
+    transform: translateY(-50%);
+    background: linear-gradient(180deg, #9d7318, #fce598, #b68920);
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+  }
+
+  .memory-card.unwrapped .ribbon-overlay {
+    opacity: 0;
+    transform: scale(1.12);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .ribbon-badge {
+    position: relative;
+    z-index: 6;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff0b8, #d4af37 65%, #8a6412);
+    border: 2px solid #4a3104;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #2b1a03;
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.75);
+  }
+
+  .ribbon-badge span:first-child {
+    font-size: 1.05rem;
+    line-height: 1;
+  }
+
+  .ribbon-badge span:last-child {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+  }
+
+  .ribbon-pill {
+    position: relative;
+    z-index: 6;
+    margin-top: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(14, 9, 20, 0.9);
+    border: 1px solid var(--gold-main);
+    color: var(--gold-light);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .zoom-tag {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 4;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(10, 6, 15, 0.78);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: var(--gold-light);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .memory-card.unwrapped .zoom-tag {
+    opacity: 1;
+  }
+
+  .memory-body {
+    padding: 20px 22px 24px;
+  }
+
+  .memory-chapter {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-main);
+    margin-bottom: 6px;
+  }
+
+  .memory-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .memory-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.12rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  /* =========================================================
+     ACT III: CONSTELLATION OF WISHES & SKY LANTERNS
+  ========================================================= */
+  .constellation-sky {
+    position: relative;
+    min-height: 360px;
+    border-radius: 26px;
+    border: 1px solid var(--border-gold);
+    background: radial-gradient(circle at 50% 35%, #231238 0%, #0d0716 75%, #07040c 100%);
+    padding: 32px 20px;
+    overflow: hidden;
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8), 0 18px 40px rgba(0, 0, 0, 0.55);
+  }
+
+  .stars-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .star-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 12px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    transition: all 0.35s ease;
+    min-width: 120px;
+  }
+
+  .star-node:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold-main);
+  }
+
+  .star-node.lit {
+    background: rgba(212, 175, 55, 0.14);
+    border-color: var(--gold-light);
+    box-shadow: 0 0 24px rgba(212, 175, 55, 0.35);
+  }
+
+  .star-orb {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--gold-main);
+    transition: all 0.4s ease;
+  }
+
+  .star-node.lit .star-orb {
+    background: radial-gradient(circle, #fff6cc 0%, #e6be4c 70%, #b08219 100%);
+    color: #2b1902;
+    box-shadow: 0 0 22px #fbe59b;
+  }
+
+  .star-lbl {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+  }
+
+  .wish-display {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 24px 22px;
+    border-radius: 20px;
+    background: rgba(16, 10, 24, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.32);
+    position: relative;
+    z-index: 3;
+    min-height: 125px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .wish-display h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold-light);
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+  }
+
+  .wish-display p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--text-cream);
+  }
+
+  /* Rising Sky Lanterns */
+  .sky-lantern {
+    position: absolute;
+    bottom: -40px;
+    width: 24px;
+    height: 32px;
+    border-radius: 8px 8px 4px 4px;
+    background: radial-gradient(circle at 50% 65%, #fff6c2 0%, #ff9d2e 65%, #b84208 100%);
+    box-shadow: 0 0 20px rgba(255, 174, 52, 0.85);
+    pointer-events: none;
+    z-index: 2;
+    animation: floatLantern 7s ease-in forwards;
+  }
+
+  @keyframes floatLantern {
+    0% { transform: translateY(0) scale(0.8); opacity: 0; }
+    15% { opacity: 0.95; }
+    100% { transform: translateY(-460px) translateX(24px) scale(1.1); opacity: 0; }
+  }
+
+  /* =========================================================
+     ACT IV: GRAND FINALE PARCHMENT LETTER & HERO PHOTO
+  ========================================================= */
+  .finale-card {
+    max-width: 820px;
+    margin: 0 auto;
+    background: linear-gradient(165deg, #241432 0%, #130b1c 55%, #1c0b18 100%);
+    border: 2px solid var(--gold-main);
+    border-radius: 28px;
+    padding: clamp(24px, 5vw, 48px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(212, 175, 55, 0.16);
+    position: relative;
+  }
+
+  .finale-hero-frame {
+    width: 100%;
+    max-width: 440px;
+    height: 440px;
+    margin: 0 auto 32px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 2px solid var(--gold-light);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), 0 0 28px rgba(212, 175, 55, 0.28);
+    position: relative;
+    cursor: pointer;
+  }
+
+  .finale-hero-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+
+  .finale-hero-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28px 16px 14px;
+    background: linear-gradient(180deg, transparent 0%, rgba(9, 6, 13, 0.92) 100%);
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+    color: var(--gold-light);
+  }
+
+  .letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.8vw, 1.45rem);
+    line-height: 1.75;
+    color: var(--text-cream);
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .letter-body p + p {
+    margin-top: 18px;
+  }
+
+  .letter-sign {
+    margin-top: 28px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+  }
+
+  .finale-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  /* =========================================================
+     LIGHTBOX MODAL
+  ========================================================= */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(6, 4, 10, 0.94);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lb-inner {
+    max-width: 760px;
+    width: 100%;
+    background: #170e22;
+    border: 1px solid var(--gold-main);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    position: relative;
+  }
+
+  .lb-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-light);
+    background: rgba(12, 7, 18, 0.85);
+    color: var(--gold-light);
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .lb-img-wrap {
+    width: 100%;
+    max-height: 68dvh;
+    background: #09060d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lb-img-wrap img {
+    max-width: 100%;
+    max-height: 68dvh;
+    object-fit: contain;
+    display: block;
+  }
+
+  .lb-text {
+    padding: 18px 22px 22px;
+    text-align: center;
+  }
+
+  .lb-text h3 {
+    color: var(--gold-light);
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+
+  .lb-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.18rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .photo-stage { height: 280px; }
+    .finale-hero-frame { height: 360px; }
+    .odometer-grid { gap: 8px; }
+    .odo-box { padding: 14px 6px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fx-canvas"></canvas>
+
+<!-- Top Bar -->
+<header class="top-bar" id="top-bar">
+  <div class="brand-pill">
+    <div class="brand-main">
+      <span>MOM &amp; DAD</span>
+      <span class="badge-22">22ND ANNIVERSARY</span>
+    </div>
+    <div class="brand-sub">RICHARD &amp; PREETA</div>
+  </div>
+
+  <div class="progress-dots" id="progress-dots">
+    <div class="p-dot active"></div>
+    <div class="p-dot"></div>
+    <div class="p-dot"></div>
+    <div class="p-dot"></div>
+  </div>
+
+  <button class="sound-btn" id="sound-toggle" title="Toggle Chimes" aria-label="Toggle Sound">
+    🔊
+  </button>
+</header>
+
+<!-- =========================================================
+     ACT 0: SEALED INVITATION & VELVET CURTAINS
+========================================================= -->
+<section id="curtain-stage">
+  <div class="curtain-panel curtain-left"></div>
+  <div class="curtain-panel curtain-right"></div>
+
+  <div class="seal-container">
+    <div class="cover-eyebrow">A Celebration of Twenty-Two Years</div>
+    <h1 class="cover-title">Happy 22nd Anniversary</h1>
+    <p class="cover-sub">Mom &amp; Dad &bull; Richard &amp; Preeta</p>
+
+    <button class="wax-seal" id="open-seal-btn" aria-label="Break the Wax Seal">
+      <span class="seal-num">22</span>
+      <span class="seal-label">TAP TO OPEN</span>
+    </button>
+
+    <div class="tap-hint">Tap the golden seal to begin</div>
+  </div>
+</section>
+
+<!-- =========================================================
+     MAIN REVEAL JOURNEY
+========================================================= -->
+<main>
+
+  <!-- ACT I: 22-YEAR MILESTONE & 3D FLIP CARDS -->
+  <section class="act-section" id="act-1">
+    <div class="section-head">
+      <span class="section-tag">Act I &bull; The 22-Year Foundation</span>
+      <h2 class="section-title">Twenty-Two Years of Grace &amp; Devotion</h2>
+      <p class="section-desc">From the moment you exchanged vows to every quiet blessing in between—tap each golden card below to uncover what makes your bond extraordinary.</p>
+    </div>
+
+    <div class="odometer-grid">
+      <div class="odo-box">
+        <div class="odo-val" data-target="22">0</div>
+        <div class="odo-lbl">Years Together</div>
+      </div>
+      <div class="odo-box">
+        <div class="odo-val" data-target="264">0</div>
+        <div class="odo-lbl">Months of Love</div>
+      </div>
+      <div class="odo-box">
+        <div class="odo-val" data-target="8035">0</div>
+        <div class="odo-lbl">Days Side by Side</div>
+      </div>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="flip-front-icon">I</div>
+            <h3>22 Years Together</h3>
+            <span>Tap to reveal</span>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>8,035+ Days of Devotion</h4>
+            <p>Twenty-two years of choosing each other through every season, turning ordinary days into a lifetime of warmth and laughter.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="flip-front-icon">II</div>
+            <h3>Our Heart &amp; Home</h3>
+            <span>Tap to reveal</span>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>The Anchor of Our Family</h4>
+            <p>You built more than a home—you built a sanctuary of faith, patience, and unconditional love that shapes everything I am.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="flip-front-icon">III</div>
+            <h3>Adventures Shared</h3>
+            <span>Tap to reveal</span>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>From Beaches to Waterfalls</h4>
+            <p>Whether boating through mangroves, watching waves crash on coastal rocks, or smiling in festive colors, you make every trip unforgettable.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="flip-front-icon">IV</div>
+            <h3>Forever Young</h3>
+            <span>Tap to reveal</span>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>Still Holding Hands</h4>
+            <p>Twenty-two years later, watching the two of you laugh together like best friends is still my favorite sight in the world.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-wrap">
+      <button class="gold-btn" onclick="unlockAct(2)">
+        <span>Unwrap Your 22-Year Memories</span>
+        <span>&#10022;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ACT II: 10 REAL PHOTO MEMORIES BEHIND GOLDEN RIBBONS -->
+  <section class="act-section" id="act-2">
+    <div class="section-head">
+      <span class="section-tag">Act II &bull; Through the Years</span>
+      <h2 class="section-title">Ten Chapters of Mom &amp; Dad</h2>
+      <p class="section-desc">Each memory is sealed behind a golden ribbon. Tap any card one by one to unwrap your story—or tap an unwrapped photo to view it full screen.</p>
+    </div>
+
+    <div class="gallery-controls">
+      <div class="counter-pill" id="unwrap-counter">0 / 10 Unwrapped</div>
+      <div class="gallery-actions">
+        <button class="ghost-btn" onclick="unwrapAll()">Unwrap All</button>
+        <button class="gold-btn" style="padding: 10px 20px; font-size: 0.8rem;" id="next-ribbon-btn" onclick="unwrapNext()">Untie Ribbon #1</button>
+      </div>
+    </div>
+
+    <div class="memory-grid" id="memory-grid"></div>
+
+    <div class="cta-wrap">
+      <button class="gold-btn" onclick="unlockAct(3)">
+        <span>Light the Anniversary Sky</span>
+        <span>&#10023;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ACT III: CONSTELLATION OF WISHES & SKY LANTERNS -->
+  <section class="act-section" id="act-3">
+    <div class="section-head">
+      <span class="section-tag">Act III &bull; Constellation of Blessings</span>
+      <h2 class="section-title">Five Stars for Twenty-Two Years</h2>
+      <p class="section-desc">Tap each glowing star to release a sky lantern into the night and reveal a blessing for the years ahead.</p>
+    </div>
+
+    <div class="constellation-sky" id="constellation-sky">
+      <div class="stars-row" id="stars-row"></div>
+      <div class="wish-display" id="wish-display">
+        <h4>Tap a Star Above</h4>
+        <p>Five wishes are waiting in the night sky for Mom &amp; Dad...</p>
+      </div>
+    </div>
+
+    <div class="cta-wrap">
+      <button class="gold-btn" onclick="unlockAct(4)">
+        <span>Open the Grand Finale Letter</span>
+        <span>&#9829;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ACT IV: GRAND FINALE LETTER & BEACH HEART-HANDS CENTERPIECE -->
+  <section class="act-section" id="act-4">
+    <div class="section-head">
+      <span class="section-tag">Act IV &bull; With All My Love</span>
+      <h2 class="section-title">Happy 22nd Anniversary, Mom &amp; Dad!</h2>
+    </div>
+
+    <div class="finale-card">
+      <div class="finale-hero-frame" onclick="openLightbox('1000250666.jpg', '22 Years & Forever', 'Hand in hand by the ocean—twenty-two years of love, laughter, and standing together through everything.')">
+        <img src="1000250666.jpg" alt="Mom and Dad making a heart by the ocean" />
+        <div class="finale-hero-caption">22 YEARS &amp; ALWAYS &bull; TAP TO ENLARGE</div>
+      </div>
+
+      <div class="letter-body">
+        <p>Dearest Mom &amp; Dad,</p>
+        <p>Happy 22nd Wedding Anniversary! Looking back through these photos—from the day you exchanged rings and stood beneath the <em>Richard Weds Preeta</em> banner, to all our family milestones, coastal trips, and candid smiles—reminds me how blessed I am to call you my parents.</p>
+        <p>For twenty-two years, you have shown what real partnership looks like: patience when life gets busy, faith when challenges arise, and effortless joy whenever you are side by side. Thank you for every sacrifice, every lesson, and the endless love you pour into our home every single day.</p>
+        <p>Here is to celebrating 22 incredible years—and to many more adventures, sunsets, and happy decades ahead!</p>
+        <div class="letter-sign">With endless love &amp; gratitude,<br/>Your Son &#10084;</div>
+      </div>
+
+      <div class="finale-actions">
+        <button class="gold-btn" onclick="launchFireworksBurst()">
+          <span>Launch Golden Fireworks</span>
+          <span>&#10024;</span>
+        </button>
+        <button class="ghost-btn" onclick="replayJourney()">
+          <span>&#8634; Replay Journey</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <button class="lb-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+    <div class="lb-img-wrap">
+      <img id="lb-img" src="" alt="Anniversary Memory" />
+    </div>
+    <div class="lb-text">
+      <h3 id="lb-title"></h3>
+      <p id="lb-caption"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* =========================================================
+     1. CURATED MEMORIES (WIRED DIRECTLY TO YOUR 10 JPEGs)
+  ========================================================= */
+  const MEMORIES = [
+    {
+      file: '1000250682.jpg',
+      chapter: 'Chapter I • Wedding Day',
+      title: 'The Sacred Vows',
+      caption: 'Dad in his classic grey suit and Mom in her white bridal sari and veil, exchanging rings to begin 22 years of forever.'
+    },
+    {
+      file: '1000250684.jpg',
+      chapter: 'Chapter II • Reception Stage',
+      title: 'Richard Weds Preeta',
+      caption: 'Crowned in red-and-white flower garlands beneath the "RICHARD WEDS PREETA" banner as your journey together officially began.'
+    },
+    {
+      file: '1000250663.jpg',
+      chapter: 'Chapter III • Early Years',
+      title: 'Rooftop Breeze & Young Dreams',
+      caption: 'A timeless throwback on the terrace—red sari billowing in the wind, young, hopeful, and building a life side by side.'
+    },
+    {
+      file: '1000250668.jpg',
+      chapter: 'Chapter IV • Retro Keepsake',
+      title: 'Golden Vintage Portrait',
+      caption: 'Classic retro charm—standing shoulder to shoulder with quiet confidence and warmth in the early years of marriage.'
+    },
+    {
+      file: '1000250665.jpg',
+      chapter: 'Chapter V • Family Milestone',
+      title: 'Proud Parents Together',
+      caption: 'Dressed in royal maroon silk and a tailored waistcoat, standing proudly together on a cherished family milestone day.'
+    },
+    {
+      file: '1000250670.jpg',
+      chapter: 'Chapter VI • Faith & Grace',
+      title: 'Blessed at the Grotto',
+      caption: 'Surrounded by trees and open skies at the hilltop grotto—grounded in the shared faith that has guided all 22 years.'
+    },
+    {
+      file: '1000250671.jpg',
+      chapter: 'Chapter VII • Mangrove Escape',
+      title: 'Yellow Boat Adventure',
+      caption: 'Cruising beneath sunlit mangrove canopies in matching orange life jackets and sunglasses—always up for a new adventure.'
+    },
+    {
+      file: '1000250675.jpg',
+      chapter: 'Chapter VIII • By the Sea',
+      title: 'Waves & Coastal Splashes',
+      caption: 'Ocean spray bursting behind you on the coastal rocks while you both smile effortlessly into the sea breeze.'
+    },
+    {
+      file: '1000250676.jpg',
+      chapter: 'Chapter IX • Scenic Overlook',
+      title: 'Waterfall & Canyon Horizon',
+      caption: 'Standing arm-in-arm gazing out at roaring waterfalls and canyon cliffs—twenty-two years in, still looking forward together.'
+    },
+    {
+      file: '1000250679.jpg',
+      chapter: 'Chapter X • Festive Joy',
+      title: 'Vibrant Colors Together',
+      caption: 'Radiant in a bright orange turban, mirror-work jacket, and shimmering gold-embroidered dupatta—celebrating life in full color.'
+    }
+  ];
+
+  const STAR_WISHES = [
+    {
+      label: 'Health & Peace',
+      title: 'Endless Health & Serenity',
+      text: 'May God bless both of you with vibrant health, restful mornings, and peaceful hearts in every single year ahead.'
+    },
+    {
+      label: 'More Journeys',
+      title: 'New Horizons to Explore',
+      text: 'From scenic waterfalls to sunny beaches, may your passports and camera rolls keep filling up with joyful new trips together.'
+    },
+    {
+      label: 'Daily Laughter',
+      title: 'Laughter That Never Fades',
+      text: 'May your home always echo with the same playful smiles, inside jokes, and effortless friendship you share today.'
+    },
+    {
+      label: 'Our Gratitude',
+      title: 'Thank You for Everything',
+      text: 'Every milestone I reach is built on the foundation of your hard work, prayers, and unwavering support. I am forever grateful.'
+    },
+    {
+      label: 'Silver & Beyond',
+      title: 'Onward to 25 & 50 Years',
+      text: '22 years down and a lifetime still to shine—here is to your Silver Jubilee and golden decades side by side!'
+    }
+  ];
+
+  /* =========================================================
+     2. WEB AUDIO HARMONIC CHIMES
+  ========================================================= */
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function playChime(freqs = [523.25, 659.25, 783.99], duration = 0.7) {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.06);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.06, now + idx * 0.06 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.06);
+        osc.stop(now + idx * 0.06 + duration + 0.05);
+      });
+    } catch (e) {}
+  }
+
+  document.getElementById('sound-toggle').addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    document.getElementById('sound-toggle').textContent = soundEnabled ? '🔊' : '🔇';
+    if (soundEnabled) playChime([587.33, 880], 0.4);
+  });
+
+  /* =========================================================
+     3. PARTICLE, SPARKLE & FIREWORKS CANVAS
+  ========================================================= */
+  const canvas = document.getElementById('fx-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let ambientDust = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  for (let i = 0; i < 38; i++) {
+    ambientDust.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.8 + 0.5,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: -Math.random() * 0.35 - 0.1,
+      alpha: Math.random() * 0.6 + 0.2
+    });
+  }
+
+  function spawnSparkles(x, y, count = 24, speed = 4.5) {
+    const colors = ['#fbe59b', '#d4af37', '#ffffff', '#ffcf6b', '#f59e0b'];
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const vel = Math.random() * speed + 1.2;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * vel,
+        vy: Math.sin(angle) * vel,
+        r: Math.random() * 2.6 + 1.1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1,
+        decay: Math.random() * 0.02 + 0.014,
+        gravity: 0.05
+      });
+    }
+  }
+
+  function launchFireworksBurst() {
+    playChime([523.25, 659.25, 783.99, 1046.5], 1.1);
+    for (let b = 0; b < 5; b++) {
+      setTimeout(() => {
+        const fx = canvas.width * (0.2 + Math.random() * 0.6);
+        const fy = canvas.height * (0.18 + Math.random() * 0.42);
+        spawnSparkles(fx, fy, 42, 6.2);
+      }, b * 240);
+    }
+  }
+
+  window.addEventListener('pointerdown', (e) => {
+    spawnSparkles(e.clientX, e.clientY, 10, 2.6);
+  });
+
+  function animateFx() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ambientDust.forEach((d) => {
+      d.x += d.vx;
+      d.y += d.vy;
+      if (d.y < 0) d.y = canvas.height;
+      if (d.x < 0) d.x = canvas.width;
+      if (d.x > canvas.width) d.x = 0;
+
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(251, 229, 155, ${d.alpha})`;
+      ctx.fill();
+    });
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.gravity;
+      p.alpha -= p.decay;
+      if (p.alpha <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = p.alpha;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animateFx);
+  }
+  animateFx();
+
+  /* =========================================================
+     4. ACT PROGRESSION & SEAL OPENING
+  ========================================================= */
+  document.getElementById('open-seal-btn').addEventListener('click', (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 55, 7);
+    playChime([392.0, 493.88, 587.33, 783.99], 1.2);
+
+    document.getElementById('curtain-stage').classList.add('opened');
+    document.getElementById('top-bar').classList.add('visible');
+
+    setTimeout(() => {
+      unlockAct(1, false);
+      animateOdometers();
+    }, 550);
+  });
+
+  function updateProgressDots(actNum) {
+    const dots = document.querySelectorAll('.p-dot');
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx < actNum);
+    });
+  }
+
+  function unlockAct(actNum, shouldScroll = true) {
+    const sec = document.getElementById(`act-${actNum}`);
+    if (!sec) return;
+    if (!sec.classList.contains('unlocked')) {
+      sec.classList.add('unlocked');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => sec.classList.add('visible'));
+      });
+      playChime([523.25, 659.25, 783.99], 0.8);
+    }
+    updateProgressDots(actNum);
+    if (actNum === 4) {
+      setTimeout(launchFireworksBurst, 450);
+    }
+    if (shouldScroll) {
+      setTimeout(() => {
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+  }
+
+  function animateOdometers() {
+    document.querySelectorAll('.odo-val').forEach((el) => {
+      const target = parseInt(el.dataset.target, 10);
+      const duration = 1600;
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(eased * target);
+        el.textContent = target === 8035 && progress === 1
+          ? '8,035+'
+          : current.toLocaleString();
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function flipCard(card) {
+    card.classList.toggle('flipped');
+    playChime([659.25, 880], 0.45);
+  }
+
+  /* =========================================================
+     5. BUILD GALLERY & RIBBON UNWRAPPING
+  ========================================================= */
+  const memoryGrid = document.getElementById('memory-grid');
+  let unwrappedSet = new Set();
+
+  function renderGallery() {
+    memoryGrid.innerHTML = '';
+    MEMORIES.forEach((m, idx) => {
+      const card = document.createElement('article');
+      card.className = 'memory-card';
+      card.id = `mem-card-${idx}`;
+      card.innerHTML = `
+        <div class="photo-stage">
+          <img src="${m.file}" alt="${m.title}" loading="lazy" />
+          <div class="ribbon-overlay" id="ribbon-${idx}">
+            <div class="ribbon-badge">
+              <span>#${idx + 1}</span>
+              <span>TAP</span>
+            </div>
+            <div class="ribbon-pill">Untie Golden Ribbon</div>
+          </div>
+          <div class="zoom-tag">Tap to View Full Photo</div>
+        </div>
+        <div class="memory-body">
+          <div class="memory-chapter" id="chap-${idx}">Sealed Keepsake #${idx + 1}</div>
+          <h3 class="memory-title" id="title-${idx}">Wrapped Memory #${idx + 1}</h3>
+          <p class="memory-caption" id="cap-${idx}">Tap the golden ribbon above to unwrap this chapter of Mom &amp; Dad's 22-year story.</p>
+        </div>
+      `;
+
+      card.addEventListener('click', (e) => {
+        if (!unwrappedSet.has(idx)) {
+          unwrapMemory(idx, e.clientX, e.clientY);
+        } else {
+          openLightbox(m.file, m.title, m.caption);
+        }
+      });
+
+      memoryGrid.appendChild(card);
+    });
+  }
+
+  function unwrapMemory(idx, cx, cy) {
+    if (unwrappedSet.has(idx)) return;
+    unwrappedSet.add(idx);
+    const card = document.getElementById(`mem-card-${idx}`);
+    const m = MEMORIES[idx];
+    card.classList.add('unwrapped');
+    document.getElementById(`chap-${idx}`).textContent = m.chapter;
+    document.getElementById(`title-${idx}`).textContent = m.title;
+    document.getElementById(`cap-${idx}`).textContent = m.caption;
+
+    const rect = card.getBoundingClientRect();
+    spawnSparkles(cx || rect.left + rect.width / 2, cy || rect.top + 140, 28, 4.8);
+    playChime([587.33, 739.99, 880], 0.65);
+    updateUnwrapUI();
+  }
+
+  function updateUnwrapUI() {
+    const count = unwrappedSet.size;
+    document.getElementById('unwrap-counter').textContent = `${count} / ${MEMORIES.length} Unwrapped`;
+    const nextBtn = document.getElementById('next-ribbon-btn');
+    let nextIdx = -1;
+    for (let i = 0; i < MEMORIES.length; i++) {
+      if (!unwrappedSet.has(i)) {
+        nextIdx = i;
+        break;
+      }
+    }
+    if (nextIdx === -1) {
+      nextBtn.textContent = 'All 10 Unwrapped ✨';
+    } else {
+      nextBtn.textContent = `Untie Ribbon #${nextIdx + 1}`;
+    }
+  }
+
+  function unwrapNext() {
+    for (let i = 0; i < MEMORIES.length; i++) {
+      if (!unwrappedSet.has(i)) {
+        const card = document.getElementById(`mem-card-${i}`);
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        unwrapMemory(i);
+        return;
+      }
+    }
+  }
+
+  function unwrapAll() {
+    MEMORIES.forEach((_, idx) => {
+      setTimeout(() => unwrapMemory(idx), idx * 110);
+    });
+  }
+
+  renderGallery();
+
+  /* =========================================================
+     6. CONSTELLATION STARS & SKY LANTERNS
+  ========================================================= */
+  const starsRow = document.getElementById('stars-row');
+  const skyBox = document.getElementById('constellation-sky');
+
+  STAR_WISHES.forEach((w, idx) => {
+    const node = document.createElement('div');
+    node.className = 'star-node';
+    node.innerHTML = `
+      <div class="star-orb">&#9733;</div>
+      <div class="star-lbl">${w.label}</div>
+    `;
+    node.addEventListener('click', (e) => {
+      document.querySelectorAll('.star-node').forEach(n => n.classList.remove('lit'));
+      node.classList.add('lit');
+      document.getElementById('wish-display').innerHTML = `
+        <h4>${w.title}</h4>
+        <p>${w.text}</p>
+      `;
+      spawnSparkles(e.clientX, e.clientY, 26, 4.2);
+      playChime([659.25, 830.61, 987.77], 0.8);
+      releaseLantern();
+    });
+    starsRow.appendChild(node);
+  });
+
+  function releaseLantern() {
+    const lantern = document.createElement('div');
+    lantern.className = 'sky-lantern';
+    lantern.style.left = `${12 + Math.random() * 76}%`;
+    skyBox.appendChild(lantern);
+    setTimeout(() => lantern.remove(), 7100);
+  }
+
+  /* =========================================================
+     7. LIGHTBOX & REPLAY
+  ========================================================= */
+  function openLightbox(src, title, caption) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-title').textContent = title;
+    document.getElementById('lb-caption').textContent = caption;
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  function replayJourney() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      document.getElementById('curtain-stage').classList.remove('opened');
+      document.getElementById('top-bar').classList.remove('visible');
+    }, 500);
+  }
+</script>
+</body>
+</html>
