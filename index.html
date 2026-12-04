@@ -268,7 +268,7 @@
     height: 100dvh;
     display: grid;
     grid-template-rows: 1fr auto;
-    padding-top: 54px;
+    padding-top: 50px;
   }
 
   .layer-viewport {
@@ -279,19 +279,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 8px 14px;
+    padding: 6px 12px;
   }
 
   .panel-card {
     position: relative;
     z-index: 12;
-    width: min(94vw, 760px);
-    max-height: calc(100dvh - 150px);
+    width: min(96vw, 920px);
+    max-height: calc(100dvh - 134px);
     overflow-y: auto;
     background: rgba(16, 10, 26, 0.88);
     border: 1.5px solid rgba(212, 175, 55, 0.55);
     border-radius: 24px;
-    padding: 18px;
+    padding: 20px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88), 0 0 36px rgba(212, 175, 55, 0.16);
     backdrop-filter: blur(14px);
     animation: cardPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -302,15 +302,15 @@
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
-  /* Layer 1: Atlas Photo + Story */
+  /* Layer 1: Enlarged Atlas Photo Canvas + Story */
   .spotlight-grid {
     display: grid;
-    grid-template-columns: minmax(220px, 1.05fr) 1fr;
-    gap: 18px;
+    grid-template-columns: minmax(320px, 1.35fr) 1fr;
+    gap: 22px;
     align-items: center;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 720px) {
     .spotlight-grid {
       grid-template-columns: 1fr;
       gap: 14px;
@@ -320,31 +320,34 @@
   .photo-box {
     position: relative;
     width: 100%;
-    border-radius: 16px;
+    min-height: min(46dvh, 380px);
+    border-radius: 18px;
     overflow: hidden;
     background: #09050e;
-    border: 1px solid rgba(212, 175, 55, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.45);
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 6px;
     cursor: zoom-in;
   }
 
   .photo-box img {
     width: 100%;
-    max-height: min(44dvh, 340px);
+    max-height: min(56dvh, 450px);
     height: auto;
     object-fit: contain;
+    border-radius: 12px;
     display: block;
   }
 
   .photo-hint {
     position: absolute;
-    bottom: 8px;
-    right: 8px;
+    bottom: 10px;
+    right: 10px;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(7, 5, 12, 0.78);
+    background: rgba(7, 5, 12, 0.82);
     border: 1px solid var(--line);
     color: var(--gold-bright);
     font-size: 0.65rem;
@@ -353,7 +356,7 @@
   }
 
   .story-meta { text-align: left; }
-  @media (max-width: 640px) { .story-meta { text-align: center; } }
+  @media (max-width: 720px) { .story-meta { text-align: center; } }
 
   .chapter-tag {
     display: inline-block;
@@ -370,16 +373,16 @@
 
   .spot-title {
     font-family: 'Cinzel', serif;
-    font-size: clamp(1.25rem, 3.5vw, 1.72rem);
+    font-size: clamp(1.3rem, 3.5vw, 1.82rem);
     color: var(--gold-bright);
     line-height: 1.22;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
   .spot-caption {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.08rem, 2.8vw, 1.26rem);
-    line-height: 1.52;
+    font-size: clamp(1.12rem, 2.8vw, 1.32rem);
+    line-height: 1.55;
     color: var(--cream);
   }
 
@@ -470,49 +473,54 @@
   }
 
   /* =========================================================
-     LAYER 3: 22-YEAR COUPLE TRIVIA & TIME CAPSULE
+     LAYER 3: ENLARGED 22-YEAR TIME CAPSULE & COUPLE TRIVIA QUIZ
   ========================================================= */
   .capsule-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    grid-template-columns: 0.92fr 1.18fr;
+    gap: 20px;
+    align-items: stretch;
   }
 
-  @media (max-width: 680px) {
+  @media (max-width: 720px) {
     .capsule-grid { grid-template-columns: 1fr; }
   }
 
   .sub-box {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 16px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    border-radius: 20px;
+    padding: 22px;
+    min-height: min(44dvh, 340px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 12px 0;
+    gap: 10px;
+    margin: 14px 0;
   }
 
   .stat-tile {
-    background: rgba(212, 175, 55, 0.09);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    border-radius: 12px;
-    padding: 10px 4px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 14px;
+    padding: 14px 6px;
     text-align: center;
   }
 
   .stat-tile strong {
     display: block;
     font-family: 'Cinzel', serif;
-    font-size: 1.25rem;
+    font-size: 1.45rem;
     color: var(--gold-bright);
   }
 
   .stat-tile span {
-    font-size: 0.6rem;
+    font-size: 0.64rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
@@ -521,20 +529,25 @@
   .quiz-opts {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-top: 10px;
+    gap: 10px;
+    margin-top: 12px;
   }
 
   .quiz-opt {
     text-align: left;
-    padding: 10px 14px;
-    border-radius: 12px;
+    padding: 13px 16px;
+    border-radius: 14px;
     border: 1px solid var(--line);
-    background: rgba(18, 11, 29, 0.9);
+    background: rgba(18, 11, 29, 0.92);
     color: var(--cream);
-    font-size: 0.84rem;
+    font-size: 0.9rem;
     cursor: pointer;
     transition: all 0.2s ease;
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--gold-bright);
+    background: rgba(212, 175, 55, 0.12);
   }
 
   .quiz-opt.correct {
@@ -549,29 +562,55 @@
   }
 
   /* =========================================================
-     LAYER 4: GOLDEN SCRATCH-OFF BLESSING & VOW RENEWAL
+     LAYER 4: EXPANDED SCRATCH-OFF BLESSING & VOW RENEWAL
   ========================================================= */
   .scratch-wrap {
     position: relative;
     width: 100%;
-    height: 190px;
-    border-radius: 18px;
+    min-height: min(44dvh, 310px);
+    border-radius: 20px;
     overflow: hidden;
     border: 1.5px solid var(--gold-main);
-    margin: 12px 0;
-    background: radial-gradient(circle at center, #261436 0%, #11081c 100%);
+    margin: 14px 0;
+    background: radial-gradient(circle at center, #29153b 0%, #11081c 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 18px;
+    padding: 24px 26px;
     text-align: center;
+    transition: box-shadow 0.7s ease, border-color 0.7s ease, transform 0.7s ease;
+  }
+
+  .scratch-wrap.unveiled {
+    border-color: #fff0b8;
+    box-shadow: 0 0 38px rgba(255, 232, 133, 0.45), inset 0 0 28px rgba(212, 175, 55, 0.22);
+    transform: scale(1.01);
   }
 
   .scratch-secret {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.12rem, 3vw, 1.32rem);
-    line-height: 1.5;
-    color: var(--gold-bright);
+    font-size: clamp(1.06rem, 2.5vw, 1.24rem);
+    line-height: 1.58;
+    color: var(--cream);
+    max-width: 660px;
+  }
+
+  .scratch-secret p + p {
+    margin-top: 10px;
+  }
+
+  .reveal-aura {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 224, 120, 0.24) 0%, rgba(212, 175, 55, 0.06) 45%, transparent 75%);
+    transition: opacity 0.9s ease;
+  }
+
+  .reveal-aura.active {
+    opacity: 1;
   }
 
   #scratch-canvas {
@@ -581,6 +620,12 @@
     height: 100%;
     cursor: crosshair;
     touch-action: none;
+    transition: opacity 0.65s ease;
+  }
+
+  #scratch-canvas.dissolved {
+    opacity: 0;
+    pointer-events: none;
   }
 
   .pledge-box {
@@ -598,7 +643,7 @@
   .timeline-dock {
     position: relative;
     z-index: 20;
-    padding: 8px 14px 14px;
+    padding: 8px 14px 12px;
     background: linear-gradient(0deg, rgba(7, 5, 12, 0.97) 0%, rgba(7, 5, 12, 0.75) 75%, rgba(7, 5, 12, 0) 100%);
     transition: opacity 0.3s ease;
   }
@@ -751,6 +796,7 @@
 
 <div id="ambient-bg"></div>
 <div class="vignette"></div>
+<div class="reveal-aura" id="reveal-aura"></div>
 <canvas id="fx-canvas"></canvas>
 
 <!-- Prologue Curtain -->
@@ -860,6 +906,7 @@
   let quizIdx = 0;
   let quizAnswered = null;
   let vowSealed = false;
+  let foilRevealed = false;
   let soundOn = true;
   let audioCtx = null;
   let autoTimer = null;
@@ -1103,6 +1150,10 @@
     const dock = document.getElementById('timeline-dock');
     dock.classList.toggle('hidden-dock', layer !== 'atlas');
 
+    if (layer !== 'vows') {
+      document.getElementById('reveal-aura').classList.remove('active');
+    }
+
     if (layer === 'atlas') {
       selectNode(activeIndex, false);
     } else if (layer === 'lanterns') {
@@ -1115,7 +1166,7 @@
   }
 
   /* =========================================================
-     LAYER 1: STAR ATLAS (NATURAL ASPECT PHOTOS + TIMELINE)
+     LAYER 1: STAR ATLAS (ENLARGED NATURAL ASPECT PHOTOS)
   ========================================================= */
   function selectNode(idx, playSound = true) {
     activeIndex = Math.max(0, Math.min(NODES.length - 1, idx));
@@ -1250,7 +1301,7 @@
   }
 
   /* =========================================================
-     LAYER 3: 22-YEAR TIME CAPSULE & COUPLE TRIVIA QUIZ
+     LAYER 3: ENLARGED 22-YEAR TIME CAPSULE & COUPLE TRIVIA QUIZ
   ========================================================= */
   function renderCapsuleLayer() {
     const q = QUIZ_QUESTIONS[quizIdx];
@@ -1265,30 +1316,34 @@
 
     document.getElementById('layer-viewport').innerHTML = `
       <div class="panel-card">
-        <div style="text-align:center; margin-bottom:12px;">
+        <div style="text-align:center; margin-bottom:14px;">
           <span class="chapter-tag">22-Year Time Capsule &amp; Memory Trivia</span>
           <h2 class="spot-title">By the Numbers &amp; Shared Memories</h2>
         </div>
         <div class="capsule-grid">
           <div class="sub-box">
-            <h3 style="font-family:'Cinzel',serif; font-size:0.95rem; color:var(--gold-bright);">22 Years of Love</h3>
-            <div class="stats-grid">
-              <div class="stat-tile"><strong>22</strong><span>Years</span></div>
-              <div class="stat-tile"><strong>264</strong><span>Months</span></div>
-              <div class="stat-tile"><strong>8,035+</strong><span>Days</span></div>
+            <div>
+              <h3 style="font-family:'Cinzel',serif; font-size:1rem; color:var(--gold-bright);">22 Years Together</h3>
+              <div class="stats-grid">
+                <div class="stat-tile"><strong>22</strong><span>Years</span></div>
+                <div class="stat-tile"><strong>264</strong><span>Months</span></div>
+                <div class="stat-tile"><strong>8,035+</strong><span>Days</span></div>
+              </div>
             </div>
-            <p class="spot-caption" style="font-size:1rem;">
+            <p class="spot-caption" style="font-size:1.05rem;">
               Over 192,800 hours of building a home, praying together, raising family, and turning ordinary days into lifelong memories.
             </p>
           </div>
           <div class="sub-box">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <h3 style="font-family:'Cinzel',serif; font-size:0.95rem; color:var(--gold-bright);">Memory Quiz (${quizIdx + 1}/${QUIZ_QUESTIONS.length})</h3>
-              <button class="step-btn" onclick="nextQuiz()">Next Q &#8594;</button>
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="font-family:'Cinzel',serif; font-size:1rem; color:var(--gold-bright);">Memory Quiz (${quizIdx + 1}/${QUIZ_QUESTIONS.length})</h3>
+                <button class="step-btn" onclick="nextQuiz()">Next Q &#8594;</button>
+              </div>
+              <p style="font-size:0.94rem; margin-top:10px; line-height:1.45; color:var(--cream);">${q.q}</p>
+              <div class="quiz-opts">${optsHtml}</div>
             </div>
-            <p style="font-size:0.86rem; margin-top:8px; color:var(--cream);">${q.q}</p>
-            <div class="quiz-opts">${optsHtml}</div>
-            ${quizAnswered !== null ? `<p style="font-size:0.8rem; color:var(--gold-bright); margin-top:8px;">${q.note}</p>` : ''}
+            ${quizAnswered !== null ? `<p style="font-size:0.86rem; color:var(--gold-bright); margin-top:10px;">${q.note}</p>` : ''}
           </div>
         </div>
       </div>
@@ -1313,30 +1368,58 @@
   }
 
   /* =========================================================
-     LAYER 4: SCRATCH-OFF GOLDEN BLESSING & VOW RENEWAL
+     LAYER 4: EXPANDED SCRATCH-OFF BLESSING & VOW RENEWAL
   ========================================================= */
   function renderVowsLayer() {
+    foilRevealed = false;
+    document.getElementById('reveal-aura').classList.remove('active');
+
     document.getElementById('layer-viewport').innerHTML = `
       <div class="panel-card" style="text-align:center;">
-        <span class="chapter-tag">Interactive Keepsake &amp; Vow Renewal</span>
-        <h2 class="spot-title">Scratch the Gold Foil to Reveal Your Blessing</h2>
-        <p style="font-size:0.82rem; color:var(--muted);">Rub across the golden card below with your finger or mouse</p>
+        <span class="chapter-tag">A Note From Your Son • 22 Years</span>
+        <h2 class="spot-title">Scratch the Gold Foil to Read My Note</h2>
+        <p style="font-size:0.84rem; color:var(--muted);">Rub across the foil—once enough is cleared, the rest shimmers away with a golden chime</p>
         <div class="scratch-wrap" id="scratch-wrap">
           <div class="scratch-secret">
-            “Dearest Mom &amp; Dad—twenty-two years ago you joined hands in faith and love. Thank you for being our anchor, our warmth, and our greatest blessing. Happy 22nd Anniversary!”
-            <div style="font-family:'Cinzel',serif; font-size:0.85rem; margin-top:8px; color:#fff;">With Love, Your Son &#10084;</div>
+            <p>Mom and Dad, 22 years is no small thing. Watching how you’ve handled every high, low, busy stretch, and quiet Sunday at home has taught me more about real commitment than any book ever could.</p>
+            <p>Thank you for always backing me up, for the small sacrifices you don’t even make a big deal out of, and for keeping our house feeling like home no matter where life takes us.</p>
+            <p>Here’s to 22 years of you two—and wishing you plenty more easy mornings, good health, and trips together ahead.</p>
+            <div style="font-family:'Cinzel',serif; font-size:0.9rem; margin-top:12px; color:var(--gold-bright);">Love always, Joel &#10084;</div>
           </div>
           <canvas id="scratch-canvas"></canvas>
         </div>
         <div class="pledge-box">
-          <button class="step-btn primary" style="height:40px; padding:0 20px; font-size:0.78rem;" onclick="sealVow(event)">
-            ${vowSealed ? '💍 Year 23 Sealed With Love!' : '💍 Tap Together to Seal Year 23'}
+          <button class="step-btn" style="height:38px;" onclick="revealFoilNow(event)">✨ Reveal Full Note</button>
+          <button class="step-btn primary" style="height:38px; padding:0 18px; font-size:0.74rem;" onclick="sealVow(event)">
+            ${vowSealed ? '💍 Year 23 Sealed With Love!' : '💍 Seal Year 23'}
           </button>
-          <button class="step-btn" style="height:40px;" onclick="renderVowsLayer()">Reset Foil</button>
+          <button class="step-btn" style="height:38px;" onclick="renderVowsLayer()">Reset Foil</button>
         </div>
       </div>
     `;
     initScratchCard();
+  }
+
+  function triggerFoilUnveil(cx, cy) {
+    if (foilRevealed) return;
+    foilRevealed = true;
+    const sc = document.getElementById('scratch-canvas');
+    const wrap = document.getElementById('scratch-wrap');
+    const aura = document.getElementById('reveal-aura');
+    if (sc) sc.classList.add('dissolved');
+    if (wrap) wrap.classList.add('unveiled');
+    if (aura) aura.classList.add('active');
+
+    chime([523.25, 659.25, 783.99, 987.77, 1174.66], 1.15);
+    const x = cx || window.innerWidth / 2;
+    const y = cy || window.innerHeight / 2;
+    burst(x, y, 42, 5.5);
+    setTimeout(() => burst(x - 110, y - 30, 26, 4.4), 180);
+    setTimeout(() => burst(x + 110, y - 30, 26, 4.4), 320);
+  }
+
+  function revealFoilNow(e) {
+    triggerFoilUnveil(e.clientX, e.clientY);
   }
 
   function initScratchCard() {
@@ -1357,17 +1440,24 @@
     sctx.fillStyle = '#301b03';
     sctx.font = '700 15px Cinzel, serif';
     sctx.textAlign = 'center';
-    sctx.fillText('✦ RUB GOLD FOIL TO UNVEIL 22ND YEAR MESSAGE ✦', c.width / 2, c.height / 2 + 5);
+    sctx.fillText('✦ SCRATCH FOIL TO UNVEIL JOEL’S NOTE ✦', c.width / 2, c.height / 2 + 5);
 
     let scratching = false;
+    let strokeCount = 0;
+
     function scratchAt(clientX, clientY) {
+      if (foilRevealed) return;
       const r = c.getBoundingClientRect();
       const x = clientX - r.left;
       const y = clientY - r.top;
       sctx.globalCompositeOperation = 'destination-out';
       sctx.beginPath();
-      sctx.arc(x, y, 26, 0, Math.PI * 2);
+      sctx.arc(x, y, 30, 0, Math.PI * 2);
       sctx.fill();
+      strokeCount++;
+      if (strokeCount >= 22) {
+        triggerFoilUnveil(clientX, clientY);
+      }
     }
 
     c.addEventListener('pointerdown', (e) => { scratching = true; scratchAt(e.clientX, e.clientY); });
@@ -1379,7 +1469,9 @@
     vowSealed = true;
     burst(e.clientX, e.clientY, 45, 6.2);
     launchFireworks();
+    const prevRevealed = foilRevealed;
     renderVowsLayer();
+    if (prevRevealed) triggerFoilUnveil(e.clientX, e.clientY);
   }
 
   function openLightbox(src) {
