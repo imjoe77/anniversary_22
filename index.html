@@ -193,17 +193,14 @@
     transition: opacity 0.6s ease;
   }
 
-  .layer-tabs {
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
   .top-bar.active {
     opacity: 1;
     pointer-events: auto;
   }
 
   .layer-tabs {
+    min-width: 0;
+    flex: 1 1 auto;
     display: flex;
     gap: 6px;
     overflow-x: auto;
@@ -314,7 +311,7 @@
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
-  /* Layer 1: Enlarged Atlas Photo Canvas + Story */
+  /* Layer 1: Atlas Photo Canvas + Story */
   .spotlight-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -576,7 +573,7 @@
   }
 
   /* =========================================================
-     LAYER 3: ENLARGED 22-YEAR TIME CAPSULE & COUPLE TRIVIA QUIZ
+     LAYER 3: 22-YEAR TIME CAPSULE & COUPLE TRIVIA QUIZ
   ========================================================= */
   .capsule-grid {
     display: grid;
@@ -747,164 +744,7 @@
   }
 
   /* =========================================================
-     LAYER 4: GOLDEN KEEPSAKE MIRROR (CAMERA + ANNIVERSARY FRAME)
-  ========================================================= */
-  let cameraStream = null;
-  let capturedSnapshot = null;
-  let mirrorFacing = 'user';
-  let mirrorTint = 'warm'; // 'warm' | 'sepia' | 'glow'
-
-  function stopCameraStream() {
-    if (cameraStream) {
-      cameraStream.getTracks().forEach(t => t.stop());
-      cameraStream = null;
-    }
-  }
-
-  function getMirrorFilterCss() {
-    if (mirrorTint === 'sepia') return 'sepia(0.45) contrast(1.06) brightness(0.98)';
-    if (mirrorTint === 'glow') return 'contrast(1.05) saturate(1.22) brightness(1.04)';
-    return 'sepia(0.18) saturate(1.12) brightness(1.02)';
-  }
-
-  function renderMirrorLayer() {
-    const mediaHtml = capturedSnapshot
-      ? `<img id="mirror-photo" src="${capturedSnapshot}" alt="22nd Anniversary Keepsake Snapshot" style="filter:${getMirrorFilterCss()};" />`
-      : `<video id="mirror-video" autoplay playsinline muted style="filter:${getMirrorFilterCss()}; transform: scaleX(${mirrorFacing === 'user' ? -1 : 1});"></video>
-         <div class="mirror-placeholder" id="mirror-placeholder">
-           <p style="font-size:0.9rem; color:var(--cream); margin-bottom:8px;">Step into the 22nd Anniversary frame together—or upload a selfie/photo to preview with a golden keepsake border.</p>
-           <p style="font-size:0.74rem; color:var(--muted);">Works on HTTPS/localhost camera or via photo upload.</p>
-         </div>`;
-
-    document.getElementById('layer-viewport').innerHTML = `
-      <div class="panel-card" style="text-align:center;">
-        <span class="chapter-tag">Live Keepsake Mirror • Before the Final Note</span>
-        <h2 class="spot-title">22 Years Frame — Capture Today’s Moment</h2>
-        <p style="font-size:0.82rem; color:var(--muted);">Open your camera or pick a photo, snap a keepsake frame, and head into Joel’s final note</p>
-
-        <div class="mirror-stage">
-          <div class="mirror-frame-box" id="mirror-frame-box">
-            ${mediaHtml}
-            <div class="mirror-overlay-stamp">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="mirror-badge-top">✦ RICHARD &amp; PREETA • 22 YEARS</span>
-                <span class="mirror-badge-top">2004 — 2026</span>
-              </div>
-              <div class="mirror-badge-bottom">Celebrating 22 Golden Years Together</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mirror-controls">
-          <button class="step-btn primary" style="height:36px;" onclick="startMirrorCamera(event)">📷 Open Camera</button>
-          <button class="step-btn" style="height:36px;" onclick="snapMirrorPhoto(event)">📸 Snap Frame</button>
-          <button class="step-btn" style="height:36px;" onclick="switchMirrorFacing()">🔄 Flip</button>
-          <button class="step-btn" style="height:36px;" onclick="cycleMirrorTint()">✨ Tone: ${mirrorTint.toUpperCase()}</button>
-          <label class="step-btn" style="height:36px; display:inline-flex; align-items:center; cursor:pointer;">
-            🖼️ Upload Photo
-            <input type="file" accept="image/*" style="display:none;" onchange="handleMirrorUpload(event)" />
-          </label>
-          ${capturedSnapshot ? `<button class="step-btn" style="height:36px;" onclick="retakeMirror()">↺ Retake</button>` : ''}
-          <button class="step-btn primary" style="height:36px;" onclick="switchLayer('vows')">Read Final Note →</button>
-        </div>
-      </div>
-    `;
-
-    if (!capturedSnapshot && cameraStream) {
-      attachStreamToVideo();
-    }
-  }
-
-  function attachStreamToVideo() {
-    const vid = document.getElementById('mirror-video');
-    const ph = document.getElementById('mirror-placeholder');
-    if (vid && cameraStream) {
-      vid.srcObject = cameraStream;
-      if (ph) ph.style.display = 'none';
-    }
-  }
-
-  async function startMirrorCamera(e) {
-    capturedSnapshot = null;
-    stopCameraStream();
-    try {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        alert('Camera API is not available in this browser context. Use "Upload Photo" instead.');
-        return;
-      }
-      cameraStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: mirrorFacing },
-        audio: false
-      });
-      renderMirrorLayer();
-      attachStreamToVideo();
-      if (e) burst(e.clientX, e.clientY, 24, 4.2);
-      chime([523.25, 659.25, 783.99], 0.6);
-    } catch (err) {
-      renderMirrorLayer();
-      alert('Camera permission was blocked or unavailable. You can still use "Upload Photo" to frame any picture!');
-    }
-  }
-
-  function snapMirrorPhoto(e) {
-    const vid = document.getElementById('mirror-video');
-    if (!vid || !vid.videoWidth) {
-      alert('Open the camera first (or upload a photo) to snap a frame.');
-      return;
-    }
-    const snapCanvas = document.createElement('canvas');
-    snapCanvas.width = vid.videoWidth;
-    snapCanvas.height = vid.videoHeight;
-    const sctx = snapCanvas.getContext('2d');
-    if (mirrorFacing === 'user') {
-      sctx.translate(snapCanvas.width, 0);
-      sctx.scale(-1, 1);
-    }
-    sctx.filter = getMirrorFilterCss();
-    sctx.drawImage(vid, 0, 0, snapCanvas.width, snapCanvas.height);
-    capturedSnapshot = snapCanvas.toDataURL('image/jpeg', 0.9);
-    stopCameraStream();
-    if (e) burst(e.clientX, e.clientY, 36, 5.2);
-    chime([587.33, 739.99, 880, 1174.66], 0.85);
-    renderMirrorLayer();
-  }
-
-  function switchMirrorFacing() {
-    mirrorFacing = mirrorFacing === 'user' ? 'environment' : 'user';
-    if (cameraStream) {
-      startMirrorCamera();
-    } else {
-      renderMirrorLayer();
-    }
-  }
-
-  function cycleMirrorTint() {
-    const order = ['warm', 'sepia', 'glow'];
-    mirrorTint = order[(order.indexOf(mirrorTint) + 1) % order.length];
-    renderMirrorLayer();
-  }
-
-  function handleMirrorUpload(ev) {
-    const file = ev.target.files && ev.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      capturedSnapshot = reader.result;
-      stopCameraStream();
-      burst(window.innerWidth / 2, window.innerHeight * 0.45, 28, 4.8);
-      chime([523.25, 659.25, 783.99], 0.7);
-      renderMirrorLayer();
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function retakeMirror() {
-    capturedSnapshot = null;
-    renderMirrorLayer();
-  }
-
-  /* =========================================================
-     LAYER 5: EXPANDED SCRATCH-OFF BLESSING & VOW RENEWAL
+     LAYER 5: SCRATCH-OFF BLESSING & VOW RENEWAL
   ========================================================= */
   .scratch-wrap {
     position: relative;
@@ -1197,9 +1037,6 @@
 </div>
 
 <script>
-  /* =========================================================
-     DATA: 11 ATLAS NODES, LANTERNS & TRIVIA QUIZ
-  ========================================================= */
   const NODES = [
     { star: 'Y1', badge: 'Milestone 01 • The Vows', img: '1000250682.jpg', title: 'Two Hands, One Promise', text: 'Dressed in a classic grey suit and a white bridal veil, you slipped rings onto each other’s fingers and began a lifetime of grace.' },
     { star: 'Y2', badge: 'Milestone 02 • Wedding Reception', img: '1000250684.jpg', title: 'Richard Weds Preeta', text: 'Crowned with red-and-white garlands beneath your wedding banner—surrounded by blessings, family, and quiet certainty.' },
@@ -1254,15 +1091,22 @@
   let soundOn = true;
   let audioCtx = null;
   let autoTimer = null;
-
-  /* =========================================================
-     BACKGROUND AUDIO TRACK (1000yrs.mpeg)
-  ========================================================= */
   let musicPlaying = false;
 
+  let cameraStream = null;
+  let capturedSnapshot = null;
+  let mirrorFacing = 'user';
+  let mirrorTint = 'warm';
+  let mirrorStatusMsg = '';
+
   function ensureAudio() {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
   }
 
   function startMusic() {
@@ -1294,6 +1138,7 @@
     if (!soundOn) return;
     try {
       ensureAudio();
+      if (!audioCtx) return;
       const now = audioCtx.currentTime;
       notes.forEach((f, i) => {
         const osc = audioCtx.createOscillator();
@@ -1313,36 +1158,37 @@
 
   function toggleSound() {
     soundOn = !soundOn;
-    document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
+    const sb = document.getElementById('sound-btn');
+    if (sb) sb.textContent = soundOn ? '🔊' : '🔇';
     const bgAudio = document.getElementById('bg-audio');
     if (bgAudio) bgAudio.muted = !soundOn;
     if (soundOn) chime([587.33, 880], 0.4);
   }
 
-  /* =========================================================
-     SPARKLES & FIREWORKS CANVAS
-  ========================================================= */
   const canvas = document.getElementById('fx-canvas');
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas ? canvas.getContext('2d') : null;
   let sparks = [];
   let stars = [];
 
   function resizeFx() {
+    if (!canvas) return;
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
   }
   window.addEventListener('resize', resizeFx);
   resizeFx();
 
-  for (let i = 0; i < 36; i++) {
-    stars.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 1.6 + 0.4,
-      vx: (Math.random() - 0.5) * 0.18,
-      vy: -Math.random() * 0.25 - 0.06,
-      a: Math.random() * 0.5 + 0.2
-    });
+  if (canvas) {
+    for (let i = 0; i < 36; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        vx: (Math.random() - 0.5) * 0.18,
+        vy: -Math.random() * 0.25 - 0.06,
+        a: Math.random() * 0.5 + 0.2
+      });
+    }
   }
 
   function burst(x, y, count = 24, spd = 4.5) {
@@ -1364,6 +1210,7 @@
   }
 
   function launchFireworks() {
+    if (!canvas) return;
     chime([523.25, 659.25, 783.99, 1046.5], 1.1);
     for (let b = 0; b < 5; b++) {
       setTimeout(() => {
@@ -1380,67 +1227,72 @@
   window.addEventListener('pointerdown', e => burst(e.clientX, e.clientY, 7, 2.0));
 
   function renderFx() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    stars.forEach(s => {
-      s.x += s.vx; s.y += s.vy;
-      if (s.y < 0) s.y = canvas.height;
-      if (s.x < 0) s.x = canvas.width;
-      if (s.x > canvas.width) s.x = 0;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 240, 184, ${s.a})`;
-      ctx.fill();
-    });
-    for (let i = sparks.length - 1; i >= 0; i--) {
-      const p = sparks[i];
-      p.x += p.vx; p.y += p.vy; p.vy += p.g; p.a -= p.d;
-      if (p.a <= 0) { sparks.splice(i, 1); continue; }
-      ctx.globalAlpha = p.a;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.c;
-      ctx.fill();
+    if (ctx && canvas) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        s.x += s.vx; s.y += s.vy;
+        if (s.y < 0) s.y = canvas.height;
+        if (s.x < 0) s.x = canvas.width;
+        if (s.x > canvas.width) s.x = 0;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 240, 184, ${s.a})`;
+        ctx.fill();
+      });
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx; p.y += p.vy; p.vy += p.g; p.a -= p.d;
+        if (p.a <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = p.a;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.c;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
     }
-    ctx.globalAlpha = 1;
     requestAnimationFrame(renderFx);
   }
   renderFx();
 
-  /* =========================================================
-     STAR DOCK SETUP & LAYER SWITCHER
-  ========================================================= */
   const trackEl = document.getElementById('star-track');
-  NODES.forEach((n, idx) => {
-    const btn = document.createElement('button');
-    btn.className = 'star-node';
-    btn.textContent = n.star;
-    btn.onclick = () => selectNode(idx, true);
-    trackEl.appendChild(btn);
-  });
+  if (trackEl) {
+    NODES.forEach((n, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'star-node';
+      btn.textContent = n.star;
+      btn.onclick = () => selectNode(idx, true);
+      trackEl.appendChild(btn);
+    });
+  }
 
   function openAtlas(e) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 46, 6.2);
+    const rect = e && e.currentTarget ? e.currentTarget.getBoundingClientRect() : null;
+    if (rect) burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 46, 6.2);
     startMusic();
     chime([392, 493.88, 587.33, 783.99], 1.1);
-    document.getElementById('prologue').classList.add('hidden');
-    document.getElementById('top-bar').classList.add('active');
+    const p = document.getElementById('prologue');
+    const tb = document.getElementById('top-bar');
+    if (p) p.classList.add('hidden');
+    if (tb) tb.classList.add('active');
     switchLayer('atlas');
   }
 
   function switchLayer(layer) {
     currentLayer = layer;
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(`tab-${layer}`).classList.add('active');
+    const activeTab = document.getElementById(`tab-${layer}`);
+    if (activeTab) activeTab.classList.add('active');
 
     const dock = document.getElementById('timeline-dock');
-    dock.classList.toggle('hidden-dock', layer !== 'atlas');
+    if (dock) dock.classList.toggle('hidden-dock', layer !== 'atlas');
 
     if (layer !== 'mirror') {
       stopCameraStream();
     }
     if (layer !== 'vows') {
-      document.getElementById('reveal-aura').classList.remove('active');
+      const aura = document.getElementById('reveal-aura');
+      if (aura) aura.classList.remove('active');
     }
 
     if (layer === 'atlas') {
@@ -1456,53 +1308,56 @@
     }
   }
 
-  /* =========================================================
-     LAYER 1: STAR ATLAS (ENLARGED NATURAL ASPECT PHOTOS)
-  ========================================================= */
   function selectNode(idx, playSound = true) {
     activeIndex = Math.max(0, Math.min(NODES.length - 1, idx));
     visitedSet.add(activeIndex);
     const node = NODES[activeIndex];
 
-    document.getElementById('ambient-bg').style.backgroundImage = `url('${node.img}')`;
-    document.getElementById('dock-status').textContent =
-      `Explored ${visitedSet.size}/${NODES.length} • ${node.badge}`;
+    const amb = document.getElementById('ambient-bg');
+    if (amb) amb.style.backgroundImage = `url('${node.img}')`;
+
+    const ds = document.getElementById('dock-status');
+    if (ds) ds.textContent = `Explored ${visitedSet.size}/${NODES.length} • ${node.badge}`;
 
     document.querySelectorAll('.star-node').forEach((el, i) => {
       el.classList.toggle('active', i === activeIndex);
       el.classList.toggle('visited', visitedSet.has(i));
-      if (i === activeIndex) {
-        el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
     });
 
-    document.getElementById('btn-prev').disabled = activeIndex === 0;
+    const prevBtn = document.getElementById('btn-prev');
+    if (prevBtn) prevBtn.disabled = activeIndex === 0;
+
     const nextBtn = document.getElementById('btn-next');
-    if (activeIndex === NODES.length - 1) {
-      nextBtn.textContent = 'Fireworks ✨';
-      nextBtn.onclick = () => launchFireworks();
-    } else {
-      nextBtn.textContent = 'Next →';
-      nextBtn.onclick = () => stepNode(1);
+    if (nextBtn) {
+      if (activeIndex === NODES.length - 1) {
+        nextBtn.textContent = 'Fireworks ✨';
+        nextBtn.onclick = () => launchFireworks();
+      } else {
+        nextBtn.textContent = 'Next →';
+        nextBtn.onclick = () => stepNode(1);
+      }
     }
 
     if (playSound) chime([523.25, 659.25], 0.5);
 
-    document.getElementById('layer-viewport').innerHTML = `
-      <div class="panel-card">
-        <div class="spotlight-grid">
-          <div class="photo-box" onclick="openLightbox('${node.img}')">
-            <img src="${node.img}" alt="${node.title}" />
-            <span class="photo-hint">Tap to Expand</span>
-          </div>
-          <div class="story-meta">
-            <span class="chapter-tag">${node.badge}</span>
-            <h2 class="spot-title">${node.title}</h2>
-            <p class="spot-caption">${node.text}</p>
+    const vp = document.getElementById('layer-viewport');
+    if (vp) {
+      vp.innerHTML = `
+        <div class="panel-card">
+          <div class="spotlight-grid">
+            <div class="photo-box" onclick="openLightbox('${node.img}')">
+              <img src="${node.img}" alt="${node.title}" />
+              <span class="photo-hint">Tap to Expand</span>
+            </div>
+            <div class="story-meta">
+              <span class="chapter-tag">${node.badge}</span>
+              <h2 class="spot-title">${node.title}</h2>
+              <p class="spot-caption">${node.text}</p>
+            </div>
           </div>
         </div>
-      </div>
-    `;
+      `;
+    }
   }
 
   function stepNode(delta) { selectNode(activeIndex + delta, true); }
@@ -1512,14 +1367,14 @@
     if (autoTimer) {
       clearInterval(autoTimer);
       autoTimer = null;
-      btn.textContent = '▶ Auto';
+      if (btn) btn.textContent = '▶ Auto';
     } else {
-      btn.textContent = '❚❚ Stop';
+      if (btn) btn.textContent = '❚❚ Stop';
       autoTimer = setInterval(() => {
         if (activeIndex >= NODES.length - 1) {
           clearInterval(autoTimer);
           autoTimer = null;
-          btn.textContent = '▶ Auto';
+          if (btn) btn.textContent = '▶ Auto';
           launchFireworks();
           return;
         }
@@ -1528,9 +1383,6 @@
     }
   }
 
-  /* =========================================================
-     LAYER 2: INTERACTIVE SKY LANTERNS (RELEASE YOUR OWN WISH)
-  ========================================================= */
   function renderLanternLayer() {
     const activeL = LANTERNS[selectedLantern] || LANTERNS[0];
     const lanternsHtml = LANTERNS.map((l, i) => `
@@ -1542,32 +1394,35 @@
       </div>
     `).join('');
 
-    document.getElementById('layer-viewport').innerHTML = `
-      <div class="panel-card">
-        <div style="text-align:center; margin-bottom:10px;">
-          <span class="chapter-tag">Interactive Sky Lanterns</span>
-          <h2 class="spot-title">22 Wishes Floating Into the Night</h2>
-        </div>
-        <div class="lantern-sky">
-          ${lanternsHtml}
-          <div class="lantern-card-popup">
-            <div style="font-family:'Cinzel',serif; font-size:0.75rem; color:var(--gold-bright); margin-bottom:4px;">
-              LANTERN OF ${activeL.label.toUpperCase()}
-            </div>
-            <p class="spot-caption" style="font-size:1.05rem;">${activeL.wish}</p>
+    const vp = document.getElementById('layer-viewport');
+    if (vp) {
+      vp.innerHTML = `
+        <div class="panel-card">
+          <div style="text-align:center; margin-bottom:10px;">
+            <span class="chapter-tag">Interactive Sky Lanterns</span>
+            <h2 class="spot-title">22 Wishes Floating Into the Night</h2>
           </div>
+          <div class="lantern-sky">
+            ${lanternsHtml}
+            <div class="lantern-card-popup">
+              <div style="font-family:'Cinzel',serif; font-size:0.75rem; color:var(--gold-bright); margin-bottom:4px;">
+                LANTERN OF ${activeL.label.toUpperCase()}
+              </div>
+              <p class="spot-caption" style="font-size:1.05rem;">${activeL.wish}</p>
+            </div>
+          </div>
+          <form class="lantern-composer" onsubmit="releaseCustomLantern(event)">
+            <input id="wish-input" type="text" maxlength="110" placeholder="Write a new wish for Mom & Dad and release a lantern..." required />
+            <button type="submit" class="step-btn primary" style="height:38px; padding:0 16px;">Release 🏮</button>
+          </form>
         </div>
-        <form class="lantern-composer" onsubmit="releaseCustomLantern(event)">
-          <input id="wish-input" type="text" maxlength="110" placeholder="Write a new wish for Mom & Dad and release a lantern..." required />
-          <button type="submit" class="step-btn primary" style="height:38px; padding:0 16px;">Release 🏮</button>
-        </form>
-      </div>
-    `;
+      `;
+    }
   }
 
   function pickLantern(e, idx) {
     selectedLantern = idx;
-    burst(e.clientX, e.clientY, 22, 4);
+    if (e) burst(e.clientX, e.clientY, 22, 4);
     chime([587.33, 739.99, 880], 0.6);
     renderLanternLayer();
   }
@@ -1575,7 +1430,7 @@
   function releaseCustomLantern(e) {
     e.preventDefault();
     const inp = document.getElementById('wish-input');
-    const txt = inp.value.trim();
+    const txt = inp ? inp.value.trim() : '';
     if (!txt) return;
     LANTERNS.push({
       id: LANTERNS.length,
@@ -1591,9 +1446,6 @@
     renderLanternLayer();
   }
 
-  /* =========================================================
-     LAYER 3: ENLARGED 22-YEAR TIME CAPSULE & COUPLE TRIVIA QUIZ
-  ========================================================= */
   function renderCapsuleLayer() {
     const q = QUIZ_QUESTIONS[quizIdx];
     const optsHtml = q.opts.map((opt, idx) => {
@@ -1605,46 +1457,49 @@
       return `<button class="${cls}" onclick="answerQuiz(event, ${idx})">${opt}</button>`;
     }).join('');
 
-    document.getElementById('layer-viewport').innerHTML = `
-      <div class="panel-card">
-        <div style="text-align:center; margin-bottom:14px;">
-          <span class="chapter-tag">22-Year Time Capsule &amp; Memory Trivia</span>
-          <h2 class="spot-title">By the Numbers &amp; Shared Memories</h2>
-        </div>
-        <div class="capsule-grid">
-          <div class="sub-box">
-            <div>
-              <h3 style="font-family:'Cinzel',serif; font-size:1rem; color:var(--gold-bright);">22 Years Together</h3>
-              <div class="stats-grid">
-                <div class="stat-tile"><strong>22</strong><span>Years</span></div>
-                <div class="stat-tile"><strong>264</strong><span>Months</span></div>
-                <div class="stat-tile"><strong>8,035+</strong><span>Days</span></div>
-              </div>
-            </div>
-            <p class="spot-caption" style="font-size:1.05rem;">
-              Over 192,800 hours of building a home, praying together, raising family, and turning ordinary days into lifelong memories.
-            </p>
+    const vp = document.getElementById('layer-viewport');
+    if (vp) {
+      vp.innerHTML = `
+        <div class="panel-card">
+          <div style="text-align:center; margin-bottom:14px;">
+            <span class="chapter-tag">22-Year Time Capsule &amp; Memory Trivia</span>
+            <h2 class="spot-title">By the Numbers &amp; Shared Memories</h2>
           </div>
-          <div class="sub-box">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <h3 style="font-family:'Cinzel',serif; font-size:1rem; color:var(--gold-bright);">Memory Quiz (${quizIdx + 1}/${QUIZ_QUESTIONS.length})</h3>
-                <button class="step-btn" onclick="nextQuiz()">Next Q &#8594;</button>
+          <div class="capsule-grid">
+            <div class="sub-box">
+              <div>
+                <h3 style="font-family:'Cinzel',serif; font-size:1rem; color:var(--gold-bright);">22 Years Together</h3>
+                <div class="stats-grid">
+                  <div class="stat-tile"><strong>22</strong><span>Years</span></div>
+                  <div class="stat-tile"><strong>264</strong><span>Months</span></div>
+                  <div class="stat-tile"><strong>8,035+</strong><span>Days</span></div>
+                </div>
               </div>
-              <p style="font-size:0.94rem; margin-top:10px; line-height:1.45; color:var(--cream);">${q.q}</p>
-              <div class="quiz-opts">${optsHtml}</div>
+              <p class="spot-caption" style="font-size:1.05rem;">
+                Over 192,800 hours of building a home, praying together, raising family, and turning ordinary days into lifelong memories.
+              </p>
             </div>
-            ${quizAnswered !== null ? `<p style="font-size:0.86rem; color:var(--gold-bright); margin-top:10px;">${q.note}</p>` : ''}
+            <div class="sub-box">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <h3 style="font-family:'Cinzel',serif; font-size:1rem; color:var(--gold-bright);">Memory Quiz (${quizIdx + 1}/${QUIZ_QUESTIONS.length})</h3>
+                  <button class="step-btn" onclick="nextQuiz()">Next Q &#8594;</button>
+                </div>
+                <p style="font-size:0.94rem; margin-top:10px; line-height:1.45; color:var(--cream);">${q.q}</p>
+                <div class="quiz-opts">${optsHtml}</div>
+              </div>
+              ${quizAnswered !== null ? `<p style="font-size:0.86rem; color:var(--gold-bright); margin-top:10px;">${q.note}</p>` : ''}
+            </div>
           </div>
         </div>
-      </div>
-    `;
+      `;
+    }
   }
 
   function answerQuiz(e, idx) {
     quizAnswered = idx;
     if (idx === QUIZ_QUESTIONS[quizIdx].ans) {
-      burst(e.clientX, e.clientY, 28, 4.8);
+      if (e) burst(e.clientX, e.clientY, 28, 4.8);
       chime([523.25, 659.25, 783.99], 0.7);
     } else {
       chime([330, 293.66], 0.4);
@@ -1658,36 +1513,196 @@
     renderCapsuleLayer();
   }
 
-  /* =========================================================
-     LAYER 4: EXPANDED SCRATCH-OFF BLESSING & VOW RENEWAL
-  ========================================================= */
+  function stopCameraStream() {
+    if (cameraStream) {
+      try {
+        cameraStream.getTracks().forEach(t => t.stop());
+      } catch (e) {}
+      cameraStream = null;
+    }
+  }
+
+  function getMirrorFilterCss() {
+    if (mirrorTint === 'sepia') return 'sepia(0.45) contrast(1.06) brightness(0.98)';
+    if (mirrorTint === 'glow') return 'contrast(1.05) saturate(1.22) brightness(1.04)';
+    return 'sepia(0.18) saturate(1.12) brightness(1.02)';
+  }
+
+  function renderMirrorLayer() {
+    const flipScale = mirrorFacing === 'user' ? -1 : 1;
+    const mediaHtml = capturedSnapshot
+      ? `<img id="mirror-photo" src="${capturedSnapshot}" alt="22nd Anniversary Keepsake Snapshot" style="filter:${getMirrorFilterCss()};" />`
+      : `<video id="mirror-video" autoplay playsinline muted style="filter:${getMirrorFilterCss()}; transform: scaleX(${flipScale});"></video>
+         <div class="mirror-placeholder" id="mirror-placeholder">
+           <p style="font-size:0.9rem; color:var(--cream); margin-bottom:8px;">Step into the 22nd Anniversary frame together—or upload a selfie/photo to preview with a golden keepsake border.</p>
+           <p style="font-size:0.74rem; color:var(--muted);">${mirrorStatusMsg || 'Tap Open Camera or Upload Photo to begin.'}</p>
+         </div>`;
+
+    const vp = document.getElementById('layer-viewport');
+    if (vp) {
+      vp.innerHTML = `
+        <div class="panel-card" style="text-align:center;">
+          <span class="chapter-tag">Live Keepsake Mirror • Before the Final Note</span>
+          <h2 class="spot-title">22 Years Frame — Capture Today’s Moment</h2>
+          <p style="font-size:0.82rem; color:var(--muted);">Open your camera or pick a photo, snap a keepsake frame, and head into Joel’s final note</p>
+
+          <div class="mirror-stage">
+            <div class="mirror-frame-box" id="mirror-frame-box">
+              ${mediaHtml}
+              <div class="mirror-overlay-stamp">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="mirror-badge-top">✦ RICHARD &amp; PREETA • 22 YEARS</span>
+                  <span class="mirror-badge-top">2004 — 2026</span>
+                </div>
+                <div class="mirror-badge-bottom">Celebrating 22 Golden Years Together</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mirror-controls">
+            <button class="step-btn primary" style="height:36px;" onclick="startMirrorCamera(event)">📷 Open Camera</button>
+            <button class="step-btn" style="height:36px;" onclick="snapMirrorPhoto(event)">📸 Snap Frame</button>
+            <button class="step-btn" style="height:36px;" onclick="switchMirrorFacing()">🔄 Flip</button>
+            <button class="step-btn" style="height:36px;" onclick="cycleMirrorTint()">✨ Tone: ${mirrorTint.toUpperCase()}</button>
+            <label class="step-btn" style="height:36px; display:inline-flex; align-items:center; cursor:pointer;">
+              🖼️ Upload Photo
+              <input type="file" accept="image/*" style="display:none;" onchange="handleMirrorUpload(event)" />
+            </label>
+            ${capturedSnapshot ? `<button class="step-btn" style="height:36px;" onclick="retakeMirror()">↺ Retake</button>` : ''}
+            <button class="step-btn primary" style="height:36px;" onclick="switchLayer('vows')">Read Final Note →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (!capturedSnapshot && cameraStream) {
+      attachStreamToVideo();
+    }
+  }
+
+  function attachStreamToVideo() {
+    const vid = document.getElementById('mirror-video');
+    const ph = document.getElementById('mirror-placeholder');
+    if (vid && cameraStream) {
+      vid.srcObject = cameraStream;
+      if (ph) ph.style.display = 'none';
+    }
+  }
+
+  async function startMirrorCamera(e) {
+    capturedSnapshot = null;
+    mirrorStatusMsg = '';
+    stopCameraStream();
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        mirrorStatusMsg = 'Camera API unavailable here—use Upload Photo instead.';
+        renderMirrorLayer();
+        return;
+      }
+      cameraStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: mirrorFacing },
+        audio: false
+      });
+      renderMirrorLayer();
+      attachStreamToVideo();
+      if (e) burst(e.clientX, e.clientY, 24, 4.2);
+      chime([523.25, 659.25, 783.99], 0.6);
+    } catch (err) {
+      mirrorStatusMsg = 'Camera permission blocked or no camera found—use Upload Photo to frame a picture.';
+      renderMirrorLayer();
+    }
+  }
+
+  function snapMirrorPhoto(e) {
+    const vid = document.getElementById('mirror-video');
+    if (!vid || !vid.videoWidth) {
+      mirrorStatusMsg = 'Open the camera first (or upload a photo) to snap a frame.';
+      renderMirrorLayer();
+      return;
+    }
+    const snapCanvas = document.createElement('canvas');
+    snapCanvas.width = vid.videoWidth;
+    snapCanvas.height = vid.videoHeight;
+    const sctx = snapCanvas.getContext('2d');
+    if (mirrorFacing === 'user') {
+      sctx.translate(snapCanvas.width, 0);
+      sctx.scale(-1, 1);
+    }
+    sctx.filter = getMirrorFilterCss();
+    sctx.drawImage(vid, 0, 0, snapCanvas.width, snapCanvas.height);
+    capturedSnapshot = snapCanvas.toDataURL('image/jpeg', 0.9);
+    stopCameraStream();
+    if (e) burst(e.clientX, e.clientY, 36, 5.2);
+    chime([587.33, 739.99, 880, 1174.66], 0.85);
+    renderMirrorLayer();
+  }
+
+  function switchMirrorFacing() {
+    mirrorFacing = mirrorFacing === 'user' ? 'environment' : 'user';
+    if (cameraStream) {
+      startMirrorCamera();
+    } else {
+      renderMirrorLayer();
+    }
+  }
+
+  function cycleMirrorTint() {
+    const order = ['warm', 'sepia', 'glow'];
+    mirrorTint = order[(order.indexOf(mirrorTint) + 1) % order.length];
+    renderMirrorLayer();
+  }
+
+  function handleMirrorUpload(ev) {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      capturedSnapshot = reader.result;
+      stopCameraStream();
+      burst(window.innerWidth / 2, window.innerHeight * 0.45, 28, 4.8);
+      chime([523.25, 659.25, 783.99], 0.7);
+      renderMirrorLayer();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function retakeMirror() {
+    capturedSnapshot = null;
+    mirrorStatusMsg = '';
+    renderMirrorLayer();
+  }
+
   function renderVowsLayer() {
     foilRevealed = false;
-    document.getElementById('reveal-aura').classList.remove('active');
+    const aura = document.getElementById('reveal-aura');
+    if (aura) aura.classList.remove('active');
 
-    document.getElementById('layer-viewport').innerHTML = `
-      <div class="panel-card" style="text-align:center;">
-        <span class="chapter-tag">A Note From Your Son • 22 Years</span>
-        <h2 class="spot-title">Scratch the Gold Foil to Read My Note</h2>
-        <p style="font-size:0.84rem; color:var(--muted);">Rub across the foil—once enough is cleared, the rest shimmers away with a golden chime</p>
-        <div class="scratch-wrap" id="scratch-wrap">
-          <div class="scratch-secret">
-            <p>Mom and Dad, 22 years is no small thing. Watching how you’ve handled every high, low, busy stretch, and quiet Sunday at home has taught me more about real commitment than any book ever could.</p>
-            <p>Thank you for always backing me up, for the small sacrifices you don’t even make a big deal out of, and for keeping our house feeling like home no matter where life takes us.</p>
-            <p>Here’s to 22 years of you two—and wishing you plenty more easy mornings, good health, and trips together ahead.</p>
-            <div style="font-family:'Cinzel',serif; font-size:0.9rem; margin-top:12px; color:var(--gold-bright);">Love always, Joel &#10084;</div>
+    const vp = document.getElementById('layer-viewport');
+    if (vp) {
+      vp.innerHTML = `
+        <div class="panel-card" style="text-align:center;">
+          <span class="chapter-tag">A Note From Your Son • 22 Years</span>
+          <h2 class="spot-title">Scratch the Gold Foil to Read My Note</h2>
+          <p style="font-size:0.84rem; color:var(--muted);">Rub across the foil—once enough is cleared, the rest shimmers away with a golden chime</p>
+          <div class="scratch-wrap" id="scratch-wrap">
+            <div class="scratch-secret">
+              <p>Mom and Dad, 22 years is no small thing. Watching how you’ve handled every high, low, busy stretch, and quiet Sunday at home has taught me more about real commitment than any book ever could.</p>
+              <p>Thank you for always backing me up, for the small sacrifices you don’t even make a big deal out of, and for keeping our house feeling like home no matter where life takes us.</p>
+              <p>Here’s to 22 years of you two—and wishing you plenty more easy mornings, good health, and trips together ahead.</p>
+              <div style="font-family:'Cinzel',serif; font-size:0.9rem; margin-top:12px; color:var(--gold-bright);">Love always, Joel &#10084;</div>
+            </div>
+            <canvas id="scratch-canvas"></canvas>
           </div>
-          <canvas id="scratch-canvas"></canvas>
+          <div class="pledge-box">
+            <button class="step-btn" style="height:38px;" onclick="revealFoilNow(event)">✨ Reveal Full Note</button>
+            <button class="step-btn primary" style="height:38px; padding:0 18px; font-size:0.74rem;" onclick="sealVow(event)">
+              ${vowSealed ? '💍 Year 23 Sealed With Love!' : '💍 Seal Year 23'}
+            </button>
+            <button class="step-btn" style="height:38px;" onclick="renderVowsLayer()">Reset Foil</button>
+          </div>
         </div>
-        <div class="pledge-box">
-          <button class="step-btn" style="height:38px;" onclick="revealFoilNow(event)">✨ Reveal Full Note</button>
-          <button class="step-btn primary" style="height:38px; padding:0 18px; font-size:0.74rem;" onclick="sealVow(event)">
-            ${vowSealed ? '💍 Year 23 Sealed With Love!' : '💍 Seal Year 23'}
-          </button>
-          <button class="step-btn" style="height:38px;" onclick="renderVowsLayer()">Reset Foil</button>
-        </div>
-      </div>
-    `;
+      `;
+    }
     initScratchCard();
   }
 
@@ -1710,16 +1725,17 @@
   }
 
   function revealFoilNow(e) {
-    triggerFoilUnveil(e.clientX, e.clientY);
+    triggerFoilUnveil(e ? e.clientX : null, e ? e.clientY : null);
   }
 
   function initScratchCard() {
     const c = document.getElementById('scratch-canvas');
     const wrap = document.getElementById('scratch-wrap');
     if (!c || !wrap) return;
-    c.width = wrap.clientWidth;
-    c.height = wrap.clientHeight;
+    c.width = Math.max(240, wrap.clientWidth);
+    c.height = Math.max(160, wrap.clientHeight);
     const sctx = c.getContext('2d');
+    if (!sctx) return;
 
     const grad = sctx.createLinearGradient(0, 0, c.width, c.height);
     grad.addColorStop(0, '#fae08c');
@@ -1758,20 +1774,23 @@
 
   function sealVow(e) {
     vowSealed = true;
-    burst(e.clientX, e.clientY, 45, 6.2);
+    if (e) burst(e.clientX, e.clientY, 45, 6.2);
     launchFireworks();
     const prevRevealed = foilRevealed;
     renderVowsLayer();
-    if (prevRevealed) triggerFoilUnveil(e.clientX, e.clientY);
+    if (prevRevealed && e) triggerFoilUnveil(e.clientX, e.clientY);
   }
 
   function openLightbox(src) {
-    document.getElementById('lb-img').src = src;
-    document.getElementById('lightbox').classList.add('open');
+    const img = document.getElementById('lb-img');
+    const lb = document.getElementById('lightbox');
+    if (img) img.src = src;
+    if (lb) lb.classList.add('open');
   }
 
   function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
+    const lb = document.getElementById('lightbox');
+    if (lb) lb.classList.remove('open');
   }
 </script>
 </body>
