@@ -321,14 +321,85 @@
   }
 
   @media (max-width: 720px) {
+    .top-bar {
+      padding: 6px 8px;
+      gap: 4px;
+    }
+    .tab-btn {
+      height: 28px;
+      padding: 0 8px;
+      font-size: 0.62rem;
+      letter-spacing: 0.03em;
+      gap: 3px;
+    }
+    .pill-btn {
+      height: 28px;
+      padding: 0 7px;
+      font-size: 0.62rem;
+      gap: 2px;
+    }
+    .journey-shell {
+      padding-top: 42px;
+    }
+    .layer-viewport {
+      padding: 4px 8px;
+    }
     .panel-card {
-      padding: 13px;
-      border-radius: 18px;
-      max-height: calc(100dvh - 138px);
+      padding: 10px;
+      border-radius: 16px;
+      max-height: calc(100dvh - 122px);
     }
     .spotlight-grid {
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 8px;
+    }
+    .photo-box {
+      padding: 3px;
+      border-radius: 12px;
+    }
+    .photo-box img {
+      max-height: min(28dvh, 210px);
+    }
+    .photo-hint {
+      font-size: 0.58rem;
+      padding: 3px 7px;
+      bottom: 6px;
+      right: 6px;
+    }
+    .chapter-tag {
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      padding: 3px 8px;
+      margin-bottom: 5px;
+    }
+    .spot-title {
+      font-size: clamp(0.98rem, 4.4vw, 1.35rem);
+      margin-bottom: 4px;
+    }
+    .spot-caption {
+      font-size: clamp(0.92rem, 3.8vw, 1.15rem);
+      line-height: 1.38;
+    }
+    .timeline-dock {
+      padding: 5px 8px 8px;
+    }
+    .dock-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .step-btn {
+      height: 25px;
+      padding: 0 8px;
+      font-size: 0.6rem;
+    }
+    .star-node {
+      min-width: 34px;
+      height: 27px;
+      padding: 0 5px;
+      font-size: 0.62rem;
     }
   }
 
@@ -851,7 +922,7 @@
     <button class="tab-btn" id="tab-vows" onclick="switchLayer('vows')">✨ Scratch Blessing</button>
   </nav>
   <div class="audio-controls">
-    <button class="pill-btn active-mode" id="music-btn" onclick="toggleMusic()">🎵 Score</button>
+    <button class="pill-btn active-mode" id="music-btn" onclick="toggleMusic()">🎵 1000 Years</button>
     <button class="pill-btn" id="sound-btn" onclick="toggleSound()">🔊</button>
   </div>
 </header>
@@ -946,23 +1017,24 @@
   let musicLoop = null;
   let stepIdx = 0;
 
+  // Instrumental "A Thousand Years" (Christina Perri) — waltz meter (3/4 feel) in C major / A minor
   const SCORE = [
-    { f: 523.25, pad: [261.63, 329.63, 392.00], dur: 1.15 },
-    { f: 659.25, pad: null, dur: 0.95 },
-    { f: 783.99, pad: null, dur: 1.05 },
-    { f: 493.88, pad: null, dur: 1.0 },
-    { f: 440.00, pad: [220.00, 261.63, 329.63], dur: 1.15 },
-    { f: 523.25, pad: null, dur: 0.95 },
-    { f: 659.25, pad: null, dur: 1.05 },
-    { f: 783.99, pad: null, dur: 1.0 },
-    { f: 349.23, pad: [174.61, 220.00, 261.63], dur: 1.15 },
-    { f: 440.00, pad: null, dur: 0.95 },
-    { f: 523.25, pad: null, dur: 1.05 },
-    { f: 659.25, pad: null, dur: 1.0 },
-    { f: 392.00, pad: [196.00, 246.94, 293.66], dur: 1.15 },
-    { f: 587.33, pad: null, dur: 0.95 },
-    { f: 659.25, pad: null, dur: 1.05 },
-    { f: 493.88, pad: null, dur: 1.1 }
+    { f: 523.25, pad: [261.63, 329.63, 392.00], dur: 1.35 }, // C5 ("Heart beats fast")
+    { f: 493.88, pad: null, dur: 0.95 },                     // B4
+    { f: 440.00, pad: null, dur: 1.25 },                     // A4 ("Colors and promises")
+    { f: 392.00, pad: [196.00, 246.94, 293.66], dur: 1.35 }, // G4 ("How to be brave")
+    { f: 440.00, pad: null, dur: 0.95 },                     // A4
+    { f: 523.25, pad: null, dur: 1.25 },                     // C5 ("How can I love when I'm afraid")
+    { f: 659.25, pad: [220.00, 261.63, 329.63], dur: 1.35 }, // E5 ("To fall")
+    { f: 587.33, pad: null, dur: 0.95 },                     // D5
+    { f: 523.25, pad: null, dur: 1.25 },                     // C5 ("But watching you stand alone")
+    { f: 493.88, pad: [174.61, 220.00, 261.63], dur: 1.35 }, // B4 ("All of my doubt")
+    { f: 440.00, pad: null, dur: 0.95 },                     // A4
+    { f: 392.00, pad: null, dur: 1.35 },                     // G4 ("Suddenly goes away")
+    { f: 523.25, pad: [261.63, 329.63, 392.00], dur: 1.2 },  // C5 ("One step closer")
+    { f: 587.33, pad: null, dur: 0.95 },                     // D5
+    { f: 659.25, pad: [220.00, 329.63, 392.00], dur: 1.35 }, // E5 ("I have died every day")
+    { f: 587.33, pad: null, dur: 1.15 }                      // D5 ("Waiting for you")
   ];
 
   function ensureAudio() {
@@ -1021,7 +1093,7 @@
     ensureAudio();
     musicPlaying = true;
     const b = document.getElementById('music-btn');
-    if (b) { b.textContent = '🎵 Score'; b.classList.add('active-mode'); }
+    if (b) { b.textContent = '🎵 1000 Years'; b.classList.add('active-mode'); }
     tickScore();
   }
 
@@ -1029,7 +1101,7 @@
     musicPlaying = false;
     if (musicLoop) { clearTimeout(musicLoop); musicLoop = null; }
     const b = document.getElementById('music-btn');
-    if (b) { b.textContent = '🎵 Off'; b.classList.remove('active-mode'); }
+    if (b) { b.textContent = '🎵 Muted'; b.classList.remove('active-mode'); }
   }
 
   function toggleMusic() { musicPlaying ? stopMusic() : startMusic(); }
