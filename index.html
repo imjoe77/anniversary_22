@@ -282,19 +282,21 @@
   .layer-viewport {
     position: relative;
     width: 100%;
+    min-width: 0;
     height: 100%;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 6px 12px;
+    padding: 6px 10px;
   }
 
   .panel-card {
     position: relative;
     z-index: 12;
-    width: 100%;
-    max-width: 920px;
+    width: min(100%, 920px);
+    min-width: 0;
+    max-width: 100%;
     max-height: calc(100dvh - 142px);
     overflow-y: auto;
     overflow-x: hidden;
@@ -370,12 +372,18 @@
       padding-top: 42px;
     }
     .layer-viewport {
-      padding: 4px 8px;
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      padding: 4px 6px;
     }
     .panel-card {
+      display: block;
+      width: 100%;
+      max-width: 100%;
       padding: 10px;
       border-radius: 16px;
-      max-height: calc(100dvh - 122px);
+      max-height: calc(100dvh - 120px);
     }
     .spotlight-grid {
       grid-template-columns: minmax(0, 1fr);
