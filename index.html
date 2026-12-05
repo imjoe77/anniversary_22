@@ -888,6 +888,7 @@
 </style>
 </head>
 <body>
+<audio id="bg-audio" loop preload="auto" src="1000yrs.mpeg"></audio>
 
 <div id="ambient-bg"></div>
 <div class="vignette"></div>
@@ -1007,97 +1008,36 @@
   let autoTimer = null;
 
   /* =========================================================
-     NOSTALGIC MUSIC-BOX & WARM PAD SCORE
+     BACKGROUND AUDIO TRACK (1000yrs.mpeg)
   ========================================================= */
   let musicPlaying = false;
-  let musicLoop = null;
-  let stepIdx = 0;
-
-  // Instrumental "A Thousand Years" (Christina Perri) — waltz meter (3/4 feel) in C major / A minor
-  const SCORE = [
-    { f: 523.25, pad: [261.63, 329.63, 392.00], dur: 1.35 }, // C5 ("Heart beats fast")
-    { f: 493.88, pad: null, dur: 0.95 },                     // B4
-    { f: 440.00, pad: null, dur: 1.25 },                     // A4 ("Colors and promises")
-    { f: 392.00, pad: [196.00, 246.94, 293.66], dur: 1.35 }, // G4 ("How to be brave")
-    { f: 440.00, pad: null, dur: 0.95 },                     // A4
-    { f: 523.25, pad: null, dur: 1.25 },                     // C5 ("How can I love when I'm afraid")
-    { f: 659.25, pad: [220.00, 261.63, 329.63], dur: 1.35 }, // E5 ("To fall")
-    { f: 587.33, pad: null, dur: 0.95 },                     // D5
-    { f: 523.25, pad: null, dur: 1.25 },                     // C5 ("But watching you stand alone")
-    { f: 493.88, pad: [174.61, 220.00, 261.63], dur: 1.35 }, // B4 ("All of my doubt")
-    { f: 440.00, pad: null, dur: 0.95 },                     // A4
-    { f: 392.00, pad: null, dur: 1.35 },                     // G4 ("Suddenly goes away")
-    { f: 523.25, pad: [261.63, 329.63, 392.00], dur: 1.2 },  // C5 ("One step closer")
-    { f: 587.33, pad: null, dur: 0.95 },                     // D5
-    { f: 659.25, pad: [220.00, 329.63, 392.00], dur: 1.35 }, // E5 ("I have died every day")
-    { f: 587.33, pad: null, dur: 1.15 }                      // D5 ("Waiting for you")
-  ];
 
   function ensureAudio() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
   }
 
-  function playBell(freq, duration = 1.0, vol = 0.036) {
-    if (!audioCtx || !soundOn) return;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(vol, now + 0.025);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    osc.connect(g);
-    g.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + duration + 0.04);
-  }
-
-  function playPad(freqs, duration = 3.6) {
-    if (!audioCtx || !soundOn || !freqs) return;
-    const now = audioCtx.currentTime;
-    freqs.forEach(f => {
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(f, now);
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(0.013, now + 0.7);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-      osc.connect(g);
-      g.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + duration + 0.08);
+  function startMusic() {
+    const bgAudio = document.getElementById('bg-audio');
+    const b = document.getElementById('music-btn');
+    if (!bgAudio) return;
+    bgAudio.muted = !soundOn;
+    bgAudio.volume = 0.75;
+    bgAudio.play().then(() => {
+      musicPlaying = true;
+      if (b) { b.textContent = '🎵 1000 Years'; b.classList.add('active-mode'); }
+    }).catch(() => {
+      musicPlaying = false;
+      if (b) { b.textContent = '🎵 Play Music'; b.classList.remove('active-mode'); }
     });
   }
 
-  function tickScore() {
-    if (!musicPlaying) return;
-    const note = SCORE[stepIdx % SCORE.length];
-    if (soundOn) {
-      ensureAudio();
-      if (note.pad) playPad(note.pad, 3.7);
-      playBell(note.f, note.dur, 0.036);
-    }
-    stepIdx++;
-    musicLoop = setTimeout(tickScore, 920);
-  }
-
-  function startMusic() {
-    if (musicPlaying) return;
-    ensureAudio();
-    musicPlaying = true;
-    const b = document.getElementById('music-btn');
-    if (b) { b.textContent = '🎵 1000 Years'; b.classList.add('active-mode'); }
-    tickScore();
-  }
-
   function stopMusic() {
-    musicPlaying = false;
-    if (musicLoop) { clearTimeout(musicLoop); musicLoop = null; }
+    const bgAudio = document.getElementById('bg-audio');
     const b = document.getElementById('music-btn');
-    if (b) { b.textContent = '🎵 Muted'; b.classList.remove('active-mode'); }
+    if (bgAudio) bgAudio.pause();
+    musicPlaying = false;
+    if (b) { b.textContent = '🎵 Paused'; b.classList.remove('active-mode'); }
   }
 
   function toggleMusic() { musicPlaying ? stopMusic() : startMusic(); }
@@ -1126,6 +1066,8 @@
   function toggleSound() {
     soundOn = !soundOn;
     document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
+    const bgAudio = document.getElementById('bg-audio');
+    if (bgAudio) bgAudio.muted = !soundOn;
     if (soundOn) chime([587.33, 880], 0.4);
   }
 
