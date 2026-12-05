@@ -665,7 +665,246 @@
   }
 
   /* =========================================================
-     LAYER 4: EXPANDED SCRATCH-OFF BLESSING & VOW RENEWAL
+     LAYER 4: GOLDEN KEEPSAKE MIRROR (CAMERA + VINTAGE FRAME)
+  ========================================================= */
+  .mirror-stage {
+    position: relative;
+    width: 100%;
+    min-height: min(44dvh, 330px);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1.5px solid var(--gold-main);
+    margin: 12px 0;
+    background: radial-gradient(circle at 50% 35%, #231233 0%, #0b0612 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .mirror-frame-box {
+    position: relative;
+    width: min(100%, 460px);
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 240, 184, 0.55);
+    background: #08050d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+  }
+
+  .mirror-frame-box video,
+  .mirror-frame-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mirror-overlay-stamp {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: linear-gradient(180deg, rgba(7,5,12,0.38) 0%, transparent 28%, transparent 72%, rgba(7,5,12,0.55) 100%);
+  }
+
+  .mirror-badge-top {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--gold-bright);
+    text-shadow: 0 1px 4px #000;
+  }
+
+  .mirror-badge-bottom {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.96rem;
+    color: var(--cream);
+    text-shadow: 0 1px 6px #000;
+  }
+
+  .mirror-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .mirror-placeholder {
+    text-align: center;
+    padding: 18px;
+    max-width: 340px;
+  }
+
+  /* =========================================================
+     LAYER 4: GOLDEN KEEPSAKE MIRROR (CAMERA + ANNIVERSARY FRAME)
+  ========================================================= */
+  let cameraStream = null;
+  let capturedSnapshot = null;
+  let mirrorFacing = 'user';
+  let mirrorTint = 'warm'; // 'warm' | 'sepia' | 'glow'
+
+  function stopCameraStream() {
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(t => t.stop());
+      cameraStream = null;
+    }
+  }
+
+  function getMirrorFilterCss() {
+    if (mirrorTint === 'sepia') return 'sepia(0.45) contrast(1.06) brightness(0.98)';
+    if (mirrorTint === 'glow') return 'contrast(1.05) saturate(1.22) brightness(1.04)';
+    return 'sepia(0.18) saturate(1.12) brightness(1.02)';
+  }
+
+  function renderMirrorLayer() {
+    const mediaHtml = capturedSnapshot
+      ? `<img id="mirror-photo" src="${capturedSnapshot}" alt="22nd Anniversary Keepsake Snapshot" style="filter:${getMirrorFilterCss()};" />`
+      : `<video id="mirror-video" autoplay playsinline muted style="filter:${getMirrorFilterCss()}; transform: scaleX(${mirrorFacing === 'user' ? -1 : 1});"></video>
+         <div class="mirror-placeholder" id="mirror-placeholder">
+           <p style="font-size:0.9rem; color:var(--cream); margin-bottom:8px;">Step into the 22nd Anniversary frame together—or upload a selfie/photo to preview with a golden keepsake border.</p>
+           <p style="font-size:0.74rem; color:var(--muted);">Works on HTTPS/localhost camera or via photo upload.</p>
+         </div>`;
+
+    document.getElementById('layer-viewport').innerHTML = `
+      <div class="panel-card" style="text-align:center;">
+        <span class="chapter-tag">Live Keepsake Mirror • Before the Final Note</span>
+        <h2 class="spot-title">22 Years Frame — Capture Today’s Moment</h2>
+        <p style="font-size:0.82rem; color:var(--muted);">Open your camera or pick a photo, snap a keepsake frame, and head into Joel’s final note</p>
+
+        <div class="mirror-stage">
+          <div class="mirror-frame-box" id="mirror-frame-box">
+            ${mediaHtml}
+            <div class="mirror-overlay-stamp">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mirror-badge-top">✦ RICHARD &amp; PREETA • 22 YEARS</span>
+                <span class="mirror-badge-top">2004 — 2026</span>
+              </div>
+              <div class="mirror-badge-bottom">Celebrating 22 Golden Years Together</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mirror-controls">
+          <button class="step-btn primary" style="height:36px;" onclick="startMirrorCamera(event)">📷 Open Camera</button>
+          <button class="step-btn" style="height:36px;" onclick="snapMirrorPhoto(event)">📸 Snap Frame</button>
+          <button class="step-btn" style="height:36px;" onclick="switchMirrorFacing()">🔄 Flip</button>
+          <button class="step-btn" style="height:36px;" onclick="cycleMirrorTint()">✨ Tone: ${mirrorTint.toUpperCase()}</button>
+          <label class="step-btn" style="height:36px; display:inline-flex; align-items:center; cursor:pointer;">
+            🖼️ Upload Photo
+            <input type="file" accept="image/*" style="display:none;" onchange="handleMirrorUpload(event)" />
+          </label>
+          ${capturedSnapshot ? `<button class="step-btn" style="height:36px;" onclick="retakeMirror()">↺ Retake</button>` : ''}
+          <button class="step-btn primary" style="height:36px;" onclick="switchLayer('vows')">Read Final Note →</button>
+        </div>
+      </div>
+    `;
+
+    if (!capturedSnapshot && cameraStream) {
+      attachStreamToVideo();
+    }
+  }
+
+  function attachStreamToVideo() {
+    const vid = document.getElementById('mirror-video');
+    const ph = document.getElementById('mirror-placeholder');
+    if (vid && cameraStream) {
+      vid.srcObject = cameraStream;
+      if (ph) ph.style.display = 'none';
+    }
+  }
+
+  async function startMirrorCamera(e) {
+    capturedSnapshot = null;
+    stopCameraStream();
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert('Camera API is not available in this browser context. Use "Upload Photo" instead.');
+        return;
+      }
+      cameraStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: mirrorFacing },
+        audio: false
+      });
+      renderMirrorLayer();
+      attachStreamToVideo();
+      if (e) burst(e.clientX, e.clientY, 24, 4.2);
+      chime([523.25, 659.25, 783.99], 0.6);
+    } catch (err) {
+      renderMirrorLayer();
+      alert('Camera permission was blocked or unavailable. You can still use "Upload Photo" to frame any picture!');
+    }
+  }
+
+  function snapMirrorPhoto(e) {
+    const vid = document.getElementById('mirror-video');
+    if (!vid || !vid.videoWidth) {
+      alert('Open the camera first (or upload a photo) to snap a frame.');
+      return;
+    }
+    const snapCanvas = document.createElement('canvas');
+    snapCanvas.width = vid.videoWidth;
+    snapCanvas.height = vid.videoHeight;
+    const sctx = snapCanvas.getContext('2d');
+    if (mirrorFacing === 'user') {
+      sctx.translate(snapCanvas.width, 0);
+      sctx.scale(-1, 1);
+    }
+    sctx.filter = getMirrorFilterCss();
+    sctx.drawImage(vid, 0, 0, snapCanvas.width, snapCanvas.height);
+    capturedSnapshot = snapCanvas.toDataURL('image/jpeg', 0.9);
+    stopCameraStream();
+    if (e) burst(e.clientX, e.clientY, 36, 5.2);
+    chime([587.33, 739.99, 880, 1174.66], 0.85);
+    renderMirrorLayer();
+  }
+
+  function switchMirrorFacing() {
+    mirrorFacing = mirrorFacing === 'user' ? 'environment' : 'user';
+    if (cameraStream) {
+      startMirrorCamera();
+    } else {
+      renderMirrorLayer();
+    }
+  }
+
+  function cycleMirrorTint() {
+    const order = ['warm', 'sepia', 'glow'];
+    mirrorTint = order[(order.indexOf(mirrorTint) + 1) % order.length];
+    renderMirrorLayer();
+  }
+
+  function handleMirrorUpload(ev) {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      capturedSnapshot = reader.result;
+      stopCameraStream();
+      burst(window.innerWidth / 2, window.innerHeight * 0.45, 28, 4.8);
+      chime([523.25, 659.25, 783.99], 0.7);
+      renderMirrorLayer();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function retakeMirror() {
+    capturedSnapshot = null;
+    renderMirrorLayer();
+  }
+
+  /* =========================================================
+     LAYER 5: EXPANDED SCRATCH-OFF BLESSING & VOW RENEWAL
   ========================================================= */
   .scratch-wrap {
     position: relative;
@@ -924,7 +1163,8 @@
     <button class="tab-btn active" id="tab-atlas" onclick="switchLayer('atlas')">✦ Star Atlas</button>
     <button class="tab-btn" id="tab-lanterns" onclick="switchLayer('lanterns')">🏮 Wish Lanterns</button>
     <button class="tab-btn" id="tab-capsule" onclick="switchLayer('capsule')">⏳ Time Capsule &amp; Quiz</button>
-    <button class="tab-btn" id="tab-vows" onclick="switchLayer('vows')">✨ Scratch Blessing</button>
+    <button class="tab-btn" id="tab-mirror" onclick="switchLayer('mirror')">📷 Golden Mirror</button>
+    <button class="tab-btn" id="tab-vows" onclick="switchLayer('vows')">💌 Final Note</button>
   </nav>
   <div class="audio-controls">
     <button class="pill-btn active-mode" id="music-btn" onclick="toggleMusic()">🎵 1000 Years</button>
@@ -1196,6 +1436,9 @@
     const dock = document.getElementById('timeline-dock');
     dock.classList.toggle('hidden-dock', layer !== 'atlas');
 
+    if (layer !== 'mirror') {
+      stopCameraStream();
+    }
     if (layer !== 'vows') {
       document.getElementById('reveal-aura').classList.remove('active');
     }
@@ -1206,6 +1449,8 @@
       renderLanternLayer();
     } else if (layer === 'capsule') {
       renderCapsuleLayer();
+    } else if (layer === 'mirror') {
+      renderMirrorLayer();
     } else if (layer === 'vows') {
       renderVowsLayer();
     }
