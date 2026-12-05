@@ -38,7 +38,6 @@
     user-select: none;
   }
 
-  /* Ambient Blurred Backdrop */
   #ambient-bg {
     position: fixed;
     inset: -12%;
@@ -662,28 +661,54 @@
   }
 
   /* =========================================================
-     LAYER 4: GOLDEN KEEPSAKE MIRROR (CAMERA + VINTAGE FRAME)
+     LAYER 4: GOLDEN KEEPSAKE MIRROR + POLAROID PRINT & STRIP
   ========================================================= */
+  .mirror-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: 16px;
+    align-items: start;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 760px) {
+    .mirror-layout { grid-template-columns: 1fr; }
+  }
+
   .mirror-stage {
     position: relative;
     width: 100%;
-    min-height: min(44dvh, 330px);
-    border-radius: 20px;
+    border-radius: 18px;
     overflow: hidden;
     border: 1.5px solid var(--gold-main);
-    margin: 12px 0;
     background: radial-gradient(circle at 50% 35%, #231233 0%, #0b0612 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 12px;
+  }
+
+  .camera-flash {
+    position: absolute;
+    inset: 0;
+    background: #fff9df;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+    transition: opacity 0.35s ease;
+  }
+
+  .camera-flash.pop {
+    opacity: 0.92;
+    transition: none;
   }
 
   .mirror-frame-box {
     position: relative;
-    width: min(100%, 460px);
+    width: 100%;
+    max-width: 440px;
     aspect-ratio: 4 / 3;
-    border-radius: 16px;
+    border-radius: 14px;
     overflow: hidden;
     border: 2px solid rgba(255, 240, 184, 0.55);
     background: #08050d;
@@ -709,12 +734,12 @@
     flex-direction: column;
     justify-content: space-between;
     padding: 10px 12px;
-    background: linear-gradient(180deg, rgba(7,5,12,0.38) 0%, transparent 28%, transparent 72%, rgba(7,5,12,0.55) 100%);
+    background: linear-gradient(180deg, rgba(7,5,12,0.42) 0%, transparent 28%, transparent 72%, rgba(7,5,12,0.6) 100%);
   }
 
   .mirror-badge-top {
     font-family: 'Cinzel', serif;
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     letter-spacing: 0.14em;
     color: var(--gold-bright);
     text-shadow: 0 1px 4px #000;
@@ -723,7 +748,7 @@
   .mirror-badge-bottom {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     color: var(--cream);
     text-shadow: 0 1px 6px #000;
   }
@@ -732,15 +757,148 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
-    margin-top: 8px;
+    margin-top: 10px;
   }
 
   .mirror-placeholder {
     text-align: center;
-    padding: 18px;
-    max-width: 340px;
+    padding: 16px;
+    max-width: 320px;
+  }
+
+  .polaroid-tray {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    border-radius: 18px;
+    padding: 14px;
+    text-align: left;
+  }
+
+  @keyframes printSlide {
+    0% { opacity: 0; transform: translateY(-18px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .polaroid-card {
+    background: linear-gradient(165deg, #fffdf7 0%, #f4e6c1 100%);
+    color: #241506;
+    border-radius: 10px;
+    padding: 10px 10px 14px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(212, 175, 55, 0.5);
+    animation: printSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .polaroid-photo-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #160e20;
+  }
+
+  .polaroid-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .polaroid-caption-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2d1906;
+    margin-top: 8px;
+    text-align: center;
+  }
+
+  .polaroid-meta-line {
+    font-family: 'Cinzel', serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: #7c5616;
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  .caption-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .caption-input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(9, 5, 16, 0.85);
+    color: var(--cream);
+    padding: 0 12px;
+    font-size: 0.76rem;
+    outline: none;
+  }
+
+  .strip-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .strip-thumb {
+    position: relative;
+    width: 58px;
+    height: 44px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid rgba(212, 175, 55, 0.35);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .strip-thumb.selected {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 12px rgba(255, 240, 184, 0.5);
+  }
+
+  .strip-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .note-attached-frame {
+    width: min(100%, 250px);
+    margin: 0 auto 14px;
+    background: linear-gradient(165deg, #fffdf7 0%, #f4e6c1 100%);
+    color: #241506;
+    border-radius: 10px;
+    padding: 8px 8px 10px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  .note-attached-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+
+  .note-attached-frame span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.92rem;
+    margin-top: 5px;
+    color: #2d1906;
   }
 
   /* =========================================================
@@ -935,7 +1093,6 @@
     box-shadow: 0 0 16px rgba(212, 175, 55, 0.65);
   }
 
-  /* Lightbox */
   .lightbox {
     position: fixed;
     inset: 0;
@@ -982,7 +1139,6 @@
 <div class="reveal-aura" id="reveal-aura"></div>
 <canvas id="fx-canvas"></canvas>
 
-<!-- Prologue Curtain -->
 <section id="prologue">
   <div class="curtain left"></div>
   <div class="curtain right"></div>
@@ -997,7 +1153,6 @@
   </div>
 </section>
 
-<!-- Top Multi-Layer Bar -->
 <header class="top-bar" id="top-bar">
   <nav class="layer-tabs">
     <button class="tab-btn active" id="tab-atlas" onclick="switchLayer('atlas')">✦ Star Atlas</button>
@@ -1012,11 +1167,9 @@
   </div>
 </header>
 
-<!-- Main Interactive Workspace -->
 <main class="journey-shell">
   <section class="layer-viewport" id="layer-viewport"></section>
 
-  <!-- Bottom Interactive Star Path (Shown on Star Atlas Layer) -->
   <footer class="timeline-dock" id="timeline-dock">
     <div class="dock-header">
       <span class="dock-label" id="dock-status">Explored 1 of 11 stars</span>
@@ -1030,7 +1183,6 @@
   </footer>
 </main>
 
-<!-- Fullscreen Lightbox -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
   <button class="lb-close" onclick="closeLightbox()">&times;</button>
   <img id="lb-img" src="" alt="Full Memory" />
@@ -1080,6 +1232,13 @@
     }
   ];
 
+  const PRESET_CAPTIONS = [
+    '22 years & still our favorite duo',
+    'Golden hours with Mom & Dad',
+    'Year 22 — warmer than ever',
+    'Framed for Year 23 & beyond'
+  ];
+
   let currentLayer = 'atlas';
   let activeIndex = 0;
   let visitedSet = new Set([0]);
@@ -1094,10 +1253,13 @@
   let musicPlaying = false;
 
   let cameraStream = null;
-  let capturedSnapshot = null;
   let mirrorFacing = 'user';
   let mirrorTint = 'warm';
   let mirrorStatusMsg = '';
+  let snapshots = []; // { dataUrl, caption, timeLabel }
+  let selectedSnapIdx = -1;
+  let activeCaptionText = PRESET_CAPTIONS[0];
+  let attachSnapToNote = true;
 
   function ensureAudio() {
     if (!audioCtx) {
@@ -1528,74 +1690,155 @@
     return 'sepia(0.18) saturate(1.12) brightness(1.02)';
   }
 
+  function getSelectedSnap() {
+    if (selectedSnapIdx >= 0 && selectedSnapIdx < snapshots.length) {
+      return snapshots[selectedSnapIdx];
+    }
+    return snapshots.length ? snapshots[snapshots.length - 1] : null;
+  }
+
   function renderMirrorLayer() {
     const flipScale = mirrorFacing === 'user' ? -1 : 1;
-    const mediaHtml = capturedSnapshot
-      ? `<img id="mirror-photo" src="${capturedSnapshot}" alt="22nd Anniversary Keepsake Snapshot" style="filter:${getMirrorFilterCss()};" />`
-      : `<video id="mirror-video" autoplay playsinline muted style="filter:${getMirrorFilterCss()}; transform: scaleX(${flipScale});"></video>
-         <div class="mirror-placeholder" id="mirror-placeholder">
-           <p style="font-size:0.9rem; color:var(--cream); margin-bottom:8px;">Step into the 22nd Anniversary frame together—or upload a selfie/photo to preview with a golden keepsake border.</p>
-           <p style="font-size:0.74rem; color:var(--muted);">${mirrorStatusMsg || 'Tap Open Camera or Upload Photo to begin.'}</p>
+    const currentSnap = getSelectedSnap();
+
+    const mediaHtml = cameraStream
+      ? `<video id="mirror-video" autoplay playsinline muted style="filter:${getMirrorFilterCss()}; transform: scaleX(${flipScale});"></video>`
+      : `<div class="mirror-placeholder" id="mirror-placeholder">
+           <p style="font-size:0.9rem; color:var(--cream); margin-bottom:8px;">Open the live camera or upload a photo—each snap prints a Polaroid keepsake card you can caption, save, or attach to Joel’s note.</p>
+           <p style="font-size:0.74rem; color:var(--muted);">${mirrorStatusMsg || 'Ready when you are.'}</p>
          </div>`;
+
+    const polaroidHtml = currentSnap
+      ? `<div class="polaroid-card" id="polaroid-preview">
+           <div class="polaroid-photo-wrap">
+             <img src="${currentSnap.dataUrl}" alt="Printed Keepsake" onclick="openLightbox('${currentSnap.dataUrl}')" style="cursor:zoom-in;" />
+           </div>
+           <div class="polaroid-caption-line">“${currentSnap.caption}”</div>
+           <div class="polaroid-meta-line">22ND ANNIVERSARY • ${currentSnap.timeLabel}</div>
+         </div>
+         <div class="caption-row">
+           <input class="caption-input" id="snap-caption-input" type="text" maxlength="70" value="${currentSnap.caption.replace(/"/g, '&quot;')}" placeholder="Custom Polaroid caption..." oninput="updateActiveCaption(this.value)" />
+           <button class="step-btn" style="height:32px;" onclick="cyclePresetCaption()">✦ Tag</button>
+         </div>
+         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+           <button class="step-btn" style="height:30px;" onclick="downloadPolaroidCard()">⬇ Save Card</button>
+           <button class="step-btn" style="height:30px;" onclick="toggleAttachToNote()">
+             ${attachSnapToNote ? '✓ Attached to Note' : '+ Attach to Note'}
+           </button>
+           <button class="step-btn primary" style="height:30px;" onclick="switchLayer('vows')">Open Final Note →</button>
+         </div>`
+      : `<div style="padding:22px 12px; text-align:center; color:var(--muted); font-size:0.84rem;">
+           No Polaroid printed yet. Tap <strong style="color:var(--gold-bright);">Snap Frame</strong> or <strong style="color:var(--gold-bright);">Upload Photo</strong> to print your first keepsake card.
+         </div>`;
+
+    const stripHtml = snapshots.length
+      ? `<div class="strip-row">
+           ${snapshots.map((s, idx) => {
+             const isSel = idx === (selectedSnapIdx >= 0 ? selectedSnapIdx : snapshots.length - 1);
+             return `<div class="strip-thumb ${isSel ? 'selected' : ''}" onclick="selectSnapshot(${idx})" title="${s.caption}">
+               <img src="${s.dataUrl}" alt="Snap ${idx + 1}" />
+             </div>`;
+           }).join('')}
+         </div>`
+      : '';
 
     const vp = document.getElementById('layer-viewport');
     if (vp) {
       vp.innerHTML = `
         <div class="panel-card" style="text-align:center;">
-          <span class="chapter-tag">Live Keepsake Mirror • Before the Final Note</span>
-          <h2 class="spot-title">22 Years Frame — Capture Today’s Moment</h2>
-          <p style="font-size:0.82rem; color:var(--muted);">Open your camera or pick a photo, snap a keepsake frame, and head into Joel’s final note</p>
+          <span class="chapter-tag">Live Keepsake Mirror • Instant Polaroid Studio</span>
+          <h2 class="spot-title">Snap, Caption &amp; Frame Year 22</h2>
+          <p style="font-size:0.82rem; color:var(--muted);">Every shot prints a keepsake Polaroid with a custom caption and can travel straight into the Final Note</p>
 
-          <div class="mirror-stage">
-            <div class="mirror-frame-box" id="mirror-frame-box">
-              ${mediaHtml}
-              <div class="mirror-overlay-stamp">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span class="mirror-badge-top">✦ RICHARD &amp; PREETA • 22 YEARS</span>
-                  <span class="mirror-badge-top">2004 — 2026</span>
+          <div class="mirror-layout">
+            <div>
+              <div class="mirror-stage">
+                <div class="camera-flash" id="camera-flash"></div>
+                <div class="mirror-frame-box" id="mirror-frame-box">
+                  ${mediaHtml}
+                  <div class="mirror-overlay-stamp">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <span class="mirror-badge-top">✦ RICHARD &amp; PREETA • 22 YEARS</span>
+                      <span class="mirror-badge-top">2004 — 2026</span>
+                    </div>
+                    <div class="mirror-badge-bottom">Celebrating 22 Golden Years Together</div>
+                  </div>
                 </div>
-                <div class="mirror-badge-bottom">Celebrating 22 Golden Years Together</div>
+              </div>
+
+              <div class="mirror-controls">
+                <button class="step-btn" style="height:34px;" onclick="startMirrorCamera(event)">📷 ${cameraStream ? 'Restart Cam' : 'Open Camera'}</button>
+                <button class="step-btn primary" style="height:34px;" onclick="snapMirrorPhoto(event)">📸 Snap Frame</button>
+                <button class="step-btn" style="height:34px;" onclick="switchMirrorFacing()">🔄 Flip</button>
+                <button class="step-btn" style="height:34px;" onclick="cycleMirrorTint()">✨ ${mirrorTint.toUpperCase()}</button>
+                <label class="step-btn" style="height:34px; display:inline-flex; align-items:center; cursor:pointer;">
+                  🖼️ Upload Photo
+                  <input type="file" accept="image/*" style="display:none;" onchange="handleMirrorUpload(event)" />
+                </label>
               </div>
             </div>
-          </div>
 
-          <div class="mirror-controls">
-            <button class="step-btn primary" style="height:36px;" onclick="startMirrorCamera(event)">📷 Open Camera</button>
-            <button class="step-btn" style="height:36px;" onclick="snapMirrorPhoto(event)">📸 Snap Frame</button>
-            <button class="step-btn" style="height:36px;" onclick="switchMirrorFacing()">🔄 Flip</button>
-            <button class="step-btn" style="height:36px;" onclick="cycleMirrorTint()">✨ Tone: ${mirrorTint.toUpperCase()}</button>
-            <label class="step-btn" style="height:36px; display:inline-flex; align-items:center; cursor:pointer;">
-              🖼️ Upload Photo
-              <input type="file" accept="image/*" style="display:none;" onchange="handleMirrorUpload(event)" />
-            </label>
-            ${capturedSnapshot ? `<button class="step-btn" style="height:36px;" onclick="retakeMirror()">↺ Retake</button>` : ''}
-            <button class="step-btn primary" style="height:36px;" onclick="switchLayer('vows')">Read Final Note →</button>
+            <div class="polaroid-tray">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:0.1em; color:var(--gold-bright);">
+                  PRINTED KEEPSAKE (${snapshots.length})
+                </span>
+                ${snapshots.length ? `<button class="step-btn" style="height:24px; padding:0 8px; font-size:0.58rem;" onclick="clearSnapshots()">Clear</button>` : ''}
+              </div>
+              ${polaroidHtml}
+              ${stripHtml}
+            </div>
           </div>
         </div>
       `;
     }
 
-    if (!capturedSnapshot && cameraStream) {
+    if (cameraStream) {
       attachStreamToVideo();
     }
   }
 
+  function triggerShutterFlash() {
+    const fl = document.getElementById('camera-flash');
+    if (!fl) return;
+    fl.classList.add('pop');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => fl.classList.remove('pop'));
+    });
+  }
+
+  function recordSnapshot(dataUrl, e) {
+    const now = new Date();
+    const timeLabel = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    snapshots.push({
+      dataUrl,
+      caption: activeCaptionText || PRESET_CAPTIONS[0],
+      timeLabel
+    });
+    if (snapshots.length > 4) snapshots.shift();
+    selectedSnapIdx = snapshots.length - 1;
+    attachSnapToNote = true;
+
+    triggerShutterFlash();
+    if (e) burst(e.clientX, e.clientY, 38, 5.4);
+    else burst(window.innerWidth / 2, window.innerHeight * 0.45, 36, 5.2);
+    chime([587.33, 739.99, 880, 1174.66], 0.85);
+    renderMirrorLayer();
+  }
+
   function attachStreamToVideo() {
     const vid = document.getElementById('mirror-video');
-    const ph = document.getElementById('mirror-placeholder');
     if (vid && cameraStream) {
       vid.srcObject = cameraStream;
-      if (ph) ph.style.display = 'none';
     }
   }
 
   async function startMirrorCamera(e) {
-    capturedSnapshot = null;
     mirrorStatusMsg = '';
     stopCameraStream();
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        mirrorStatusMsg = 'Camera API unavailable here—use Upload Photo instead.';
+        mirrorStatusMsg = 'Camera API unavailable here—use Upload Photo to print a keepsake card.';
         renderMirrorLayer();
         return;
       }
@@ -1608,7 +1851,7 @@
       if (e) burst(e.clientX, e.clientY, 24, 4.2);
       chime([523.25, 659.25, 783.99], 0.6);
     } catch (err) {
-      mirrorStatusMsg = 'Camera permission blocked or no camera found—use Upload Photo to frame a picture.';
+      mirrorStatusMsg = 'Camera permission blocked or unavailable—use Upload Photo to print a keepsake card.';
       renderMirrorLayer();
     }
   }
@@ -1616,7 +1859,7 @@
   function snapMirrorPhoto(e) {
     const vid = document.getElementById('mirror-video');
     if (!vid || !vid.videoWidth) {
-      mirrorStatusMsg = 'Open the camera first (or upload a photo) to snap a frame.';
+      mirrorStatusMsg = 'Tap Open Camera first (or Upload Photo) so there’s a live frame to snap.';
       renderMirrorLayer();
       return;
     }
@@ -1630,11 +1873,117 @@
     }
     sctx.filter = getMirrorFilterCss();
     sctx.drawImage(vid, 0, 0, snapCanvas.width, snapCanvas.height);
-    capturedSnapshot = snapCanvas.toDataURL('image/jpeg', 0.9);
-    stopCameraStream();
-    if (e) burst(e.clientX, e.clientY, 36, 5.2);
-    chime([587.33, 739.99, 880, 1174.66], 0.85);
+    recordSnapshot(snapCanvas.toDataURL('image/jpeg', 0.9), e);
+  }
+
+  function handleMirrorUpload(ev) {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        const maxSide = 900;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        c.width = Math.max(1, Math.round(img.width * scale));
+        c.height = Math.max(1, Math.round(img.height * scale));
+        const cctx = c.getContext('2d');
+        cctx.filter = getMirrorFilterCss();
+        cctx.drawImage(img, 0, 0, c.width, c.height);
+        recordSnapshot(c.toDataURL('image/jpeg', 0.9));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function updateActiveCaption(val) {
+    activeCaptionText = val;
+    const snap = getSelectedSnap();
+    if (snap) {
+      snap.caption = val || '22 Years Together';
+      const line = document.querySelector('.polaroid-caption-line');
+      if (line) line.textContent = `“${snap.caption}”`;
+    }
+  }
+
+  function cyclePresetCaption() {
+    const cur = activeCaptionText || '';
+    const idx = PRESET_CAPTIONS.indexOf(cur);
+    const next = PRESET_CAPTIONS[(idx + 1) % PRESET_CAPTIONS.length];
+    const inp = document.getElementById('snap-caption-input');
+    if (inp) inp.value = next;
+    updateActiveCaption(next);
+    chime([659.25, 880], 0.35);
+  }
+
+  function selectSnapshot(idx) {
+    selectedSnapIdx = idx;
     renderMirrorLayer();
+  }
+
+  function toggleAttachToNote() {
+    attachSnapToNote = !attachSnapToNote;
+    renderMirrorLayer();
+  }
+
+  function clearSnapshots() {
+    snapshots = [];
+    selectedSnapIdx = -1;
+    renderMirrorLayer();
+  }
+
+  function downloadPolaroidCard() {
+    const snap = getSelectedSnap();
+    if (!snap) return;
+    const img = new Image();
+    img.onload = () => {
+      const out = document.createElement('canvas');
+      out.width = 800;
+      out.height = 920;
+      const octx = out.getContext('2d');
+
+      const bgGrad = octx.createLinearGradient(0, 0, 0, out.height);
+      bgGrad.addColorStop(0, '#fffdf7');
+      bgGrad.addColorStop(1, '#f2e1b6');
+      octx.fillStyle = bgGrad;
+      octx.fillRect(0, 0, out.width, out.height);
+
+      octx.strokeStyle = '#c59b27';
+      octx.lineWidth = 8;
+      octx.strokeRect(20, 20, out.width - 40, out.height - 40);
+
+      const px = 56, py = 56, pw = out.width - 112, ph = 620;
+      const imgRatio = img.width / img.height;
+      const boxRatio = pw / ph;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (imgRatio > boxRatio) {
+        sw = img.height * boxRatio;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / boxRatio;
+        sy = (img.height - sh) / 2;
+      }
+      octx.drawImage(img, sx, sy, sw, sh, px, py, pw, ph);
+
+      octx.fillStyle = '#261405';
+      octx.font = 'italic 34px "Cormorant Garamond", Georgia, serif';
+      octx.textAlign = 'center';
+      octx.fillText(`“${snap.caption}”`, out.width / 2, 745);
+
+      octx.fillStyle = '#7d5614';
+      octx.font = '700 18px Cinzel, Georgia, serif';
+      octx.fillText(`RICHARD & PREETA • 22 YEARS • ${snap.timeLabel}`, out.width / 2, 815);
+
+      const link = document.createElement('a');
+      link.download = '22-years-keepsake-polaroid.jpg';
+      link.href = out.toDataURL('image/jpeg', 0.92);
+      link.click();
+      burst(window.innerWidth / 2, window.innerHeight / 2, 28, 4.5);
+      chime([523.25, 659.25, 783.99], 0.65);
+    };
+    img.src = snap.dataUrl;
   }
 
   function switchMirrorFacing() {
@@ -1652,30 +2001,18 @@
     renderMirrorLayer();
   }
 
-  function handleMirrorUpload(ev) {
-    const file = ev.target.files && ev.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      capturedSnapshot = reader.result;
-      stopCameraStream();
-      burst(window.innerWidth / 2, window.innerHeight * 0.45, 28, 4.8);
-      chime([523.25, 659.25, 783.99], 0.7);
-      renderMirrorLayer();
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function retakeMirror() {
-    capturedSnapshot = null;
-    mirrorStatusMsg = '';
-    renderMirrorLayer();
-  }
-
   function renderVowsLayer() {
     foilRevealed = false;
     const aura = document.getElementById('reveal-aura');
     if (aura) aura.classList.remove('active');
+
+    const snap = attachSnapToNote ? getSelectedSnap() : null;
+    const attachedHtml = snap
+      ? `<div class="note-attached-frame">
+           <img src="${snap.dataUrl}" alt="Attached Keepsake" />
+           <span>“${snap.caption}”</span>
+         </div>`
+      : '';
 
     const vp = document.getElementById('layer-viewport');
     if (vp) {
@@ -1686,6 +2023,7 @@
           <p style="font-size:0.84rem; color:var(--muted);">Rub across the foil—once enough is cleared, the rest shimmers away with a golden chime</p>
           <div class="scratch-wrap" id="scratch-wrap">
             <div class="scratch-secret">
+              ${attachedHtml}
               <p>Mom and Dad, 22 years is no small thing. Watching how you’ve handled every high, low, busy stretch, and quiet Sunday at home has taught me more about real commitment than any book ever could.</p>
               <p>Thank you for always backing me up, for the small sacrifices you don’t even make a big deal out of, and for keeping our house feeling like home no matter where life takes us.</p>
               <p>Here’s to 22 years of you two—and wishing you plenty more easy mornings, good health, and trips together ahead.</p>
